@@ -89,7 +89,6 @@ th{background:#0d2117;color:#e3c26f}td.name{text-align:left;font-weight:800}
   .hero{padding:20px 14px}
 }
 
-/* ===== DRAKARION HERO ANIMADO ===== */
 .hero{
   position:relative;overflow:hidden;isolation:isolate;min-height:390px;display:flex;
   flex-direction:column;justify-content:flex-end;border:1px solid #d5ad4f;border-radius:24px;
@@ -257,8 +256,7 @@ function normalizeState(s){
     let players=Array.isArray(rosterMap[n])?rosterMap[n].slice(0,12):Array.isArray(t?.players)?t.players.slice(0,12):[];
     while(players.length<12)players.push("Jugador "+(players.length+1));
     return{name:n,players}
-  });
-  s.audit=Array.isArray(s.audit)?s.audit:[];
+  });  s.audit=Array.isArray(s.audit)?s.audit:[];
   s.finals=s.finals||def().finals;
   return s;
 }
@@ -304,4 +302,423 @@ window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),false))
 function card(m){
   let[a,b]=score(m),has=(m.duels||[]).some(d=>d.hg||d.ag);
   const home=m.home||"Por definir",away=m.away||"Por definir";
-  return`<div class="match"><div class="mt"><span class="state ${m.status}">${m.status==="final"?"Finalizado":m.status==="ff"?
+  return`<div class="match"><div class="mt"><span class="state ${m.status}">${m.status==="final"?"Finalizado":m.status==="ff"?"FF":"Pendiente"}</span><span class="score">${finished(m)||has?a+" – "+b:"—"}</span></div><div class="teamsline"><div class="home"><span>${esc(home)}</span> ${m.home?logoHTML(m.home):""}</div><b>VS</b><div class="away">${m.away?logoHTML(m.away):""} <span>${esc(away)}</span></div></div>${admin?`<button class="btn sm jade" onclick="openMatch('${m.id}')">Editar</button>`:""}</div>`
+}
+
+function render(){
+  if(!state)return;
+  let st=stand(),done=state.rounds.flat().filter(finished);
+  $("#stats").innerHTML=[["Líder",st[0]?.name||"—"],["Fecha",Math.min(5,(state.rounds.findIndex(r=>r.some(m=>!finished(m)))+1)||5)+"/5"],["Finalizados",done.length+"/50"],["Equipos","20"]]
+    .map(x=>`<div class="card stat"><small>${x[0]}</small><strong style="font-size:${String(x[1]).length>14?"16px":"24px"}">${esc(x[1])}</strong></div>`).join("");
+  $("#latest").innerHTML=done.length?[...done].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).slice(0,6).map(card).join(""):`<div class="empty">Sin resultados todavía.</div>`;
+  $("#tbody").innerHTML=st.map((x,i)=>`<tr class="${z(i)}"><td>${i+1}</td><td class="name"><div class="teamcell">${logoHTML(x.name)}<span>${esc(x.name)}</span></div></td><td>${x.pj}</td><td>${x.pg}</td><td>${x.pe}</td><td>${x.pp}</td><td>${x.gf}</td><td>${x.gc}</td><td>${x.dif>0?"+":""}${x.dif}</td><td><b>${x.pts}</b></td></tr>`).join("");
+  renderRound();
+  $("#finalWrap").innerHTML=[["playoff","PLAYOFFS"],["quarter","CUARTOS"],["semi","SEMIFINALES"],["final","GRAN FINAL"]]
+    .map(([k,t])=>`<div class="finalstage"><h3>${t}</h3><div class="matches">${(state.finals[k]||[]).map(card).join("")}</div></div>`).join("");
+  renderTeams($("#search").value||"");
+  renderMarket();
+  $("#audit").innerHTML=(state.audit||[]).slice(0,20).map(a=>`<div>${new Date(a.at).toLocaleString()}<br>${esc(a.text)}</div>`).join("");
+  $("#saved").textContent=state.lastSaved?"Última publicación: "+new Date(state.lastSaved).toLocaleString():"";
+  navigate(activeScreen,false)
+}
+
+function renderRound(){
+  $("#tabs").innerHTML=Array.from({length:5},(_,i)=>`<button class="tab ${currentRound===i+1?"active":""}" onclick="selRound(${i+1})">Fecha ${i+1}</button>`).join("");
+  $("#roundMatches").innerHTML=state.rounds[currentRound-1].map(card).join("")
+}
+window.selRound=n=>{currentRound=n;renderRound();navigate("rounds")}
+
+function renderTeams(q=""){
+  q=q.toLowerCase();
+  $("#teamGrid").innerHTML=state.teams.filter(t=>!q||t.name.toLowerCase().includes(q)||t.players.some(p=>p.toLowerCase().includes(q))).map(t=>`
+    <div class="teamcard">
+      ${logoHTML(t.name,"biglogo")}
+      <h3>${esc(t.name)}</h3>
+      <div class="history">${t.players.filter(Boolean).length}/12 jugadores</div>
+      <button class="btn sm gold" onclick="openRoster('${encodeURIComponent(t.name)}')">👥 Ver plantilla</button>
+      ${admin?`<button class="btn sm jade" onclick="openTeam('${encodeURIComponent(t.name)}')">✏️ Editar equipo</button>`:""}
+    </div>`).join("")
+}
+$("#search").oninput=e=>renderTeams(e.target.value);
+
+function renderMarket(){
+  $("#marketGrid").innerHTML=names.map(name=>{
+    const m=transferMap[name]||{joined:[],left:[]};
+    return`<div class="teamcard">
+      ${logoHTML(name,"biglogo")}
+      <h3>${esc(name)}</h3>
+      <div style="margin-top:10px">
+        <b class="market-in">🟢 ENTRARON</b>
+        <div class="history">${m.joined.length?m.joined.map(p=>`<div>+ ${esc(p)}</div>`).join(""):"<div>Sin fichajes</div>"}</div>
+      </div>
+      <div style="margin-top:10px">
+        <b class="market-out">🔴 SALIERON</b>
+        <div class="history">${m.left.length?m.left.map(p=>`<div>− ${esc(p)}</div>`).join(""):"<div>Sin salidas</div>"}</div>
+      </div>
+      ${admin?`<button class="btn sm jade" onclick="editMarket('${encodeURIComponent(name)}')">✏️ Editar mercado</button>`:""}
+    </div>`
+  }).join("")
+}
+
+window.editMarket=enc=>{
+  if(!admin){toast("Solo administrador");return}
+  const name=decodeURIComponent(enc);
+  const m=transferMap[name]||{joined:[],left:[]};
+
+  $("#marketTitle").textContent=name+" · Mercado";
+  $("#marketEdit").innerHTML=`
+    <label>🟢 ENTRARON — un jugador por línea</label>
+    <textarea id="marketJoined" class="field" rows="6">${esc(m.joined.join("\n"))}</textarea>
+    <label>🔴 SALIERON — un jugador por línea</label>
+    <textarea id="marketLeft" class="field" rows="6">${esc(m.left.join("\n"))}</textarea>
+    <button id="saveMarketBtn" class="btn jade" style="margin-top:10px">💾 Guardar mercado</button>
+  `;
+
+  $("#saveMarketBtn").onclick=async()=>{
+    const joined=$("#marketJoined").value.split("\n");
+    const left=$("#marketLeft").value.split("\n");
+    if(await saveTransferOnly(name,joined,left))$("#marketModal").classList.remove("show")
+  };
+  $("#marketModal").classList.add("show")
+};
+
+window.openRoster=enc=>{
+  const n=decodeURIComponent(enc),t=teamByName(n);
+  if(!t)return;
+  $("#teamTitle").textContent=n+" · Plantilla";
+  $("#teamEdit").innerHTML=`
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+      ${logoHTML(n,"biglogo")}
+      <div><h3 style="margin:0;color:#e4bd60">${esc(n)}</h3><div>Plantilla oficial · 12 jugadores</div></div>
+    </div>
+    <div class="roster">
+      ${t.players.slice(0,12).map((p,i)=>`
+        <div class="card" style="padding:9px">
+          <small style="color:#91a99b">Jugador ${i+1}</small>
+          <div style="font-weight:800;margin-top:3px">${esc(p||"Sin registrar")}</div>
+        </div>`).join("")}
+    </div>`;
+  $("#teamModal").classList.add("show")
+};
+
+async function commitMain(msg){
+  const payload=cleanState(),at=new Date().toISOString();
+  payload.lastSaved=at;
+  payload.audit=[{at,text:msg},...(payload.audit||[])].slice(0,80);
+  await setDoc(REF,{stateJson:JSON.stringify(payload)});
+  state=normalizeState(payload)
+}
+
+async function commitLogos(){
+  const items=names.map(name=>({name:String(name),data:typeof logoMap[name]==="string"?logoMap[name]:""}));
+  await setDoc(LOGOS_REF,{version:2,items,updatedAt:new Date().toISOString()})
+}
+
+async function saveTeamOnly(name,players,draftLogo){
+  if(!admin){toast("Solo administrador");return false}
+  try{
+    const cleanPlayers=players.slice(0,12).map((p,i)=>String(p||"").trim()||"Jugador "+(i+1));
+    await setDoc(ROSTERS_REF,{[encodeURIComponent(name)]:cleanPlayers},{merge:true});
+    rosterMap[name]=cleanPlayers;
+    const t=teamByName(name);
+    if(t)t.players=[...cleanPlayers];
+    logoMap[name]=typeof draftLogo==="string"?draftLogo:"";
+    await commitLogos();
+    toast("✅ Plantilla guardada sin tocar las demás");
+    render();
+    return true
+  }catch(e){
+    console.error("TEAM SAVE ERROR",e);
+    toast(errText(e));
+    return false
+  }
+}
+
+async function saveTransferOnly(name,joined,left){
+  if(!admin){toast("Solo administrador");return false}
+  try{
+    const cleanJoined=joined.map(x=>String(x||"").trim()).filter(Boolean);
+    const cleanLeft=left.map(x=>String(x||"").trim()).filter(Boolean);
+    await setDoc(
+      TRANSFERS_REF,
+      {[encodeURIComponent(name)]:{joined:cleanJoined,left:cleanLeft,updatedAt:new Date().toISOString()}},
+      {merge:true}
+    );
+    transferMap[name]={joined:cleanJoined,left:cleanLeft};
+    renderMarket();
+    toast("✅ Mercado actualizado");
+    return true
+  }catch(e){
+    console.error("TRANSFER SAVE ERROR",e);
+    toast(errText(e));
+    return false
+  }
+}
+
+async function save(msg,{logos=false}={}){
+  if(!admin){toast("Solo administrador");return false}
+  try{
+    if(logos){await commitLogos();await commitMain(msg)}
+    else await commitMain(msg);
+    toast("✅ Guardado y publicado para todos");
+    render();
+    return true
+  }catch(e){
+    console.error("FIREBASE SAVE ERROR",e);
+    toast(errText(e));
+    return false
+  }
+}
+
+function teamOpts(s=""){return`<option value="">Seleccionar…</option>`+names.map(n=>`<option value="${esc(n)}" ${n===s?"selected":""}>${esc(n)}</option>`).join("")}
+function playerOpts(t,s=""){let x=teamByName(t);return`<option value="">Jugador…</option>`+(x?x.players.map(p=>`<option value="${esc(p)}" ${p===s?"selected":""}>${esc(p)}</option>`).join(""):"")}
+function find(id){
+  for(const r of state.rounds){const m=r.find(x=>x.id===id);if(m)return m}
+  for(const g of Object.values(state.finals)){const m=g.find(x=>x.id===id);if(m)return m}
+}
+
+window.openMatch=id=>{
+  let m=find(id);if(!m)return;
+  $("#matchTitle").textContent="Enfrentamiento";
+  $("#matchEdit").innerHTML=`
+    <label>Local</label><select id="mh" class="field">${teamOpts(m.home)}</select>
+    <label>Visitante</label><select id="ma" class="field">${teamOpts(m.away)}</select>
+    <label>Estado</label><select id="ms" class="field">
+      <option value="pending" ${m.status==="pending"?"selected":""}>Pendiente</option>
+      <option value="final" ${m.status==="final"?"selected":""}>Finalizado</option>
+      <option value="ff" ${m.status==="ff"?"selected":""}>FF</option>
+    </select>
+    <label>Ganador FF</label><select id="ff" class="field">
+      <option value="">—</option>
+      <option value="${esc(m.home)}" ${m.ffWinner===m.home?"selected":""}>${esc(m.home)}</option>
+      <option value="${esc(m.away)}" ${m.ffWinner===m.away?"selected":""}>${esc(m.away)}</option>
+    </select>
+    <div style="margin-top:8px">
+      ${m.duels.map((d,i)=>`<div class="duel"><b>${i+1}</b><select class="field hp">${playerOpts(m.home,d.hp)}</select><input class="field hg" type="number" min="0" value="${d.hg}"><b>–</b><input class="field ag" type="number" min="0" value="${d.ag}"><select class="field ap">${playerOpts(m.away,d.ap)}</select></div>`).join("")}
+    </div>    <button id="sm" class="btn jade" style="margin-top:8px">Guardar</button>`;
+
+  $("#sm").onclick=async()=>{
+    const h=$("#mh").value,a=$("#ma").value,s=$("#ms").value,w=$("#ff").value;
+    if(!h||!a)return toast("Selecciona equipos");
+    if(h===a)return toast("No puede jugar un equipo contra sí mismo");
+    if(s==="ff"&&!w)return toast("Selecciona ganador FF");
+    m.home=h;m.away=a;m.status=s;m.ffWinner=w;
+    $$('.duel').forEach((r,i)=>m.duels[i]={
+      hp:r.querySelector('.hp').value,
+      ap:r.querySelector('.ap').value,
+      hg:Math.max(0,+r.querySelector('.hg').value||0),
+      ag:Math.max(0,+r.querySelector('.ag').value||0)
+    });
+    m.updatedAt=new Date().toISOString();
+    if(await save(`Resultado: ${h} vs ${a}`)){
+      $("#matchModal").classList.remove("show");
+      navigate("rounds")
+    }
+  };
+  $("#matchModal").classList.add("show")
+};
+
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const fr=new FileReader();fr.onerror=reject;
+    fr.onload=()=>{
+      const img=new Image();img.onerror=reject;
+      img.onload=()=>{
+        const size=112,c=document.createElement("canvas");c.width=size;c.height=size;
+        const ctx=c.getContext("2d"),ratio=Math.max(size/img.width,size/img.height),w=img.width*ratio,h=img.height*ratio;
+        ctx.fillStyle="#10241a";ctx.fillRect(0,0,size,size);ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+        resolve(c.toDataURL("image/jpeg",0.55))
+      };
+      img.src=fr.result
+    };
+    fr.readAsDataURL(file)
+  })
+}
+
+window.openTeam=enc=>{
+  const n=decodeURIComponent(enc),t=teamByName(n);
+  if(!t)return;
+  let draftLogo=logoMap[n]||"";
+  $("#teamTitle").textContent=n;
+  $("#teamEdit").innerHTML=`
+    <div style="display:flex;gap:12px;align-items:center">
+      <div id="logoPreview">${logoHTML(n,"biglogo")}</div>
+      <div style="flex:1">
+        <label>Subir logo</label><input id="logoFile" class="field" type="file" accept="image/*">
+        <button id="delLogo" class="btn sm red" style="margin-top:6px">Quitar logo</button>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:8px">El logo se guarda separado de los resultados para evitar errores de Firebase.</div>
+    <div class="roster" style="margin-top:10px">
+      ${t.players.map((p,i)=>`<div><label>Jugador ${i+1}</label><input class="field pi" data-i="${i}" value="${esc(p)}"></div>`).join("")}
+    </div>
+    <button id="st" class="btn jade" style="margin-top:8px">Guardar equipo</button>`;
+
+  $("#logoFile").onchange=async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    try{
+      draftLogo=await compressImage(f);
+      $("#logoPreview").innerHTML=draftLogo?`<img class="biglogo" src="${draftLogo}" alt="">`:logoHTML(n,"biglogo");
+      toast("Logo listo. Pulsa Guardar equipo.")
+    }catch(err){console.error(err);toast("No se pudo procesar el logo")}
+  };
+  $("#delLogo").onclick=()=>{draftLogo="";$("#logoPreview").innerHTML=`<span class="biglogo">${esc(initials(n))}</span>`};
+  $("#st").onclick=async()=>{
+    const players=$$(".pi").map((i,idx)=>i.value.trim()||"Jugador "+(idx+1));
+    if(await saveTeamOnly(n,players,draftLogo)){
+      $("#teamModal").classList.remove("show");
+      navigate("teams")
+    }
+  };
+  $("#teamModal").classList.add("show")
+};
+
+$$('[data-close]').forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove('show'));
+$$('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.s));
+
+$("#loginBtn").onclick=async()=>{
+  try{
+    await signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#pass").value);
+    $("#pass").value="";
+    toast("Administrador conectado")
+  }catch(e){console.error(e);toast("No se pudo iniciar sesión: "+String(e.code||""))}
+};
+
+$("#logoutBtn").onclick=()=>signOut(auth);
+$("#publishBtn").onclick=()=>save("Publicación manual",{logos:true});
+
+onAuthStateChanged(auth,u=>{
+  admin=!!u;
+  $("#loginBox").style.display=admin?"none":"block";
+  $("#adminBox").style.display=admin?"block":"none";
+  $("#modeBadge").textContent=admin?"🔓 ADMIN":"🌐 EN VIVO";
+  render()
+});
+
+onSnapshot(REF,s=>{
+  if(s.exists()){
+    const d=s.data()||{};
+    try{state=normalizeState(d.stateJson?JSON.parse(d.stateJson):d.state)}
+    catch(err){console.error(err);state=normalizeState(def())}
+  }else state=normalizeState(def());
+  render()
+},e=>{
+  console.error(e);
+  state=normalizeState(def());
+  render();
+  toast("No se pudo leer el torneo: "+String(e.code||""))
+});
+
+onSnapshot(ROSTERS_REF,s=>{
+  if(s.exists()){
+    const d=s.data()||{},next={};
+    for(const name of names){
+      const v=d[encodeURIComponent(name)];
+      if(Array.isArray(v)){
+        let players=v.slice(0,12).map((p,i)=>String(p||"").trim()||"Jugador "+(i+1));
+        while(players.length<12)players.push("Jugador "+(players.length+1));
+        next[name]=players
+      }
+    }
+    rosterMap=next;
+    if(state){
+      for(const name of names){
+        if(!rosterMap[name])continue;
+        const t=teamByName(name);
+        if(t)t.players=[...rosterMap[name]]
+      }
+      render()
+    }
+  }
+},e=>{
+  console.error("ROSTERS READ ERROR",e);
+  toast("No se pudieron leer las plantillas: "+String(e.code||""))
+});
+
+onSnapshot(TRANSFERS_REF,s=>{
+  const d=s.exists()?(s.data()||{}):{},next={};
+  for(const name of names){
+    const v=d[encodeURIComponent(name)]||{};
+    next[name]={
+      joined:Array.isArray(v.joined)?v.joined.map(x=>String(x||"").trim()).filter(Boolean):[],
+      left:Array.isArray(v.left)?v.left.map(x=>String(x||"").trim()).filter(Boolean):[]
+    }
+  }
+  transferMap=next;
+  if(state)renderMarket()
+},e=>{
+  console.error("TRANSFERS READ ERROR",e);
+  toast("No se pudo leer el mercado: "+String(e.code||""))
+});
+
+onSnapshot(LOGOS_REF,s=>{
+  if(s.exists()){
+    const d=s.data()||{};
+    if(Array.isArray(d.items)){
+      const next={};
+      for(const item of d.items){
+        if(item&&typeof item.name==="string"&&typeof item.data==="string")next[item.name]=item.data
+      }
+      logoMap=next
+    }else if(d.logos&&typeof d.logos==="object"){
+      const next={};
+      for(const name of names){
+        const v=d.logos[name];
+        if(typeof v==="string")next[name]=v
+      }
+      logoMap=next
+    }
+  }
+  render()
+},e=>{console.error(e);toast("No se pudieron leer los logos: "+String(e.code||""))});
+
+function png(title,rows){
+  let c=document.createElement("canvas");c.width=1080;c.height=1920;
+  let x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,1920);
+  g.addColorStop(0,"#0a3927");g.addColorStop(1,"#010403");
+  x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.strokeStyle="#e4bd60";x.lineWidth=5;x.strokeRect(28,28,1024,1864);
+  x.textAlign="center";x.fillStyle="#e4bd60";x.font="bold 62px Georgia";
+  x.fillText("DRAKARION POKAL 3",540,115);
+  x.fillStyle="#22ef9e";x.font="bold 28px Georgia";
+  x.fillText(title,540,165);
+  rows(x);
+  let a=document.createElement("a");
+  a.href=c.toDataURL("image/png");
+  a.download="drakarion.png";
+  a.click()
+}
+
+$("#pngTable").onclick=()=>png("CLASIFICACIÓN GENERAL",x=>{
+  let y=240;
+  stand().forEach((t,i)=>{
+    x.fillStyle=i<4?"#17783f":i<8?"#9b7b14":i<16?"#8b5220":"#712929";
+    x.fillRect(55,y,970,70);
+    x.fillStyle="#fff";
+    x.textAlign="left";
+    x.font="bold 24px Arial";
+    x.fillText(`${i+1}. ${t.name}`,80,y+43);
+    x.textAlign="right";
+    x.fillText(`PJ ${t.pj}   DIF ${t.dif}   PTS ${t.pts}`,995,y+43);
+    y+=76
+  })
+});
+
+$("#pngRound").onclick=()=>png("RESULTADOS FECHA "+currentRound,x=>{
+  let y=250;
+  state.rounds[currentRound-1].forEach(m=>{
+    let[a,b]=score(m);
+    x.strokeStyle="#8d6527";
+    x.strokeRect(60,y,960,120);
+    x.fillStyle="#fff";
+    x.textAlign="center";
+    x.font="bold 24px Arial";
+    x.fillText(`${m.home||"Por definir"}   ${finished(m)?a+" - "+b:"—"}   ${m.away||"Por definir"}`,540,y+68);
+    y+=135
+  })
+});
+
+navigate(activeScreen,false);
+</script>
+</body>
+</html>
