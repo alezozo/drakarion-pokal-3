@@ -3,722 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04110b">
-<title>Drakarion Pokal 3</title>
+<meta name="theme-color" content="#04101d">
+<title>Drakarion Pokal IV · El Reino Invernal del Dragón Blanco</title>
 <style>
 :root{
-  --bg:#020604;--p:#07150e;--p2:#0b2116;--jade:#22ef9e;--gold:#e4bd60;
-  --text:#f5f8f5;--muted:#91a99b;--line:#315640;--green:#22b960;
-  --yellow:#e0b52f;--orange:#dc8330;--red:#c94545
+  --bg:#020711;--panel:#071422;--panel2:#0a1d31;--ice:#79d9ff;--ice2:#2ca9ff;--gold:#f4c65c;
+  --gold2:#9a6514;--text:#f7fbff;--muted:#a9bfd1;--line:#235073;--green:#21cf78;--yellow:#ebc43a;
+  --orange:#e8892d;--red:#e04f54;--shadow:0 18px 60px #0009
 }
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#0d53384d,transparent 34%),#020604;color:var(--text);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-.top{position:sticky;top:0;z-index:20;background:#020604ee;border-bottom:1px solid #8d652744}
-.topin{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center;padding:10px}
-.mark{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--jade);font-weight:900}
-.brand{flex:1}.brand b{display:block;color:var(--gold);font-family:Georgia,serif}.brand small{color:var(--muted)}
-.live{border:1px solid #315640;border-radius:999px;padding:6px 9px;color:#8ff1c4;font-size:10px;font-weight:900}
-.wrap{max-width:1100px;margin:auto;padding:10px 9px 86px}
-.hero{border:1px solid #9b7535;border-radius:22px;padding:24px 16px;background:radial-gradient(circle at 20% 15%,#17d68c35,transparent 25%),linear-gradient(135deg,#0a291b,#031008);box-shadow:0 18px 50px #0008}
-.hero h1{margin:0;color:var(--gold);font:700 clamp(32px,8vw,58px) Georgia,serif}
-.hero h2{margin:6px 0;color:var(--jade);font:700 clamp(17px,4vw,26px) Georgia,serif}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid #8d6527;border-radius:999px;padding:5px 8px;color:#e5ca87;font-size:10px}
-.section{margin-top:16px}
-.stitle{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.stitle h2{margin:0;color:var(--gold);font:700 21px Georgia,serif}
-.stitle:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#8d6527,transparent)}
-.grid{display:grid;gap:8px}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:linear-gradient(#0b2116,#06130d);border:1px solid #8d652733;border-radius:15px;padding:11px}
-.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;color:var(--gold);font-size:24px;margin-top:4px}
-.btn{border:1px solid #335f47;background:#081b12;color:white;border-radius:10px;padding:9px 11px;font-weight:800}
-.btn.jade{background:linear-gradient(#17c980,#087a4e);border-color:#28e89b}
-.btn.gold{background:linear-gradient(#b98734,#6d4a17);border-color:#e4bd60}
-.btn.red{background:#5f2020;border-color:#a34848}.btn.sm{font-size:11px;padding:6px 8px}
-.field{width:100%;background:#04110b;color:white;border:1px solid #315841;border-radius:9px;padding:9px}
-textarea.field{resize:vertical;min-height:120px}
-label{display:block;color:#b7c8be;font-size:10px;margin:7px 0 4px}
-.tablewrap{overflow:auto;border:1px solid #8d652733;border-radius:14px}
-table{border-collapse:collapse;width:100%;min-width:750px}
-th,td{padding:8px 7px;text-align:center;border-bottom:1px solid #25463566;font-size:12px}
-th{background:#0d2117;color:#e3c26f}td.name{text-align:left;font-weight:800}
-.teamcell{display:flex;align-items:center;gap:8px}
-.logo{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#10241a;border:1px solid #40634f;display:inline-grid;place-items:center;color:#e4bd60;font-size:10px;font-weight:900;vertical-align:middle;flex:0 0 auto}
-.biglogo{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#10241a;border:1px solid #40634f;display:grid;place-items:center;color:#e4bd60;font-size:18px;font-weight:900;overflow:hidden}
-.z1{background:#22b96038}.z2{background:#e0b52f40}.z3{background:#dc833040}.z4{background:#c9454540}
-.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.legend div{border:1px solid #ffffff12;border-radius:9px;padding:7px;font-size:10px}
-.tabs{display:flex;gap:6px;overflow:auto}
-.tab{white-space:nowrap;border:1px solid #355b46;background:#06140e;color:#a7b9af;border-radius:999px;padding:8px 11px;font-weight:800}
-.tab.active{background:#087a4e;border-color:#22ef9e;color:white}
-.matches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.match{background:#06140e;border:1px solid #315742;border-radius:14px;padding:10px}
-.mt{display:flex;justify-content:space-between}.state{font-size:9px;padding:4px 6px;border-radius:999px;background:#26372e}
-.state.final{background:#124d31}.state.ff{background:#664313}
-.score{font-size:21px;color:var(--gold);font-weight:900}
-.teamsline{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;margin:9px 0}.home{text-align:right}.away{text-align:left}
-.teamgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.teamcard{background:#07170f;border:1px solid #2e513e;border-radius:14px;padding:10px}
-.teamcard h3{margin:5px 0}.history{font-size:10px;color:#a8baaf;margin:7px 0}
-.history div{padding:4px 0;border-bottom:1px solid #ffffff0d}
-.market-in{color:#5df5ad}.market-out{color:#ff7777}
-.finalstage{border:1px solid #315640;border-radius:14px;padding:10px;margin-bottom:9px}.finalstage h3{color:var(--gold);margin:0 0 8px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#020604f3;border-top:1px solid #8d652744;z-index:30}
-.navin{max-width:840px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr)}
-.nav button{border:0;background:none;color:#81958a;padding:7px 1px;font-size:8.5px;font-weight:800}
-.nav span{display:block;font-size:18px}.nav .active{color:var(--jade)}
-.screen{display:none}.screen.active{display:block}
-.modal{position:fixed;inset:0;background:#000d;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:6px}
-.modal.show{display:flex}
-.mbox{width:min(900px,100%);max-height:95vh;overflow:auto;background:#081a12;border:1px solid #9b7535;border-radius:18px 18px 10px 10px;padding:12px}
-.mhead{display:flex;align-items:center;gap:8px}.mhead h3{flex:1;color:var(--gold)}
-.duel{display:grid;grid-template-columns:22px 1fr 42px 10px 42px 1fr;gap:4px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff0c}
-.duel .field{padding:6px 4px;font-size:10px}
-.roster{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
-.notice{border-left:4px solid var(--gold);background:#e4bd6012;padding:8px;border-radius:8px;color:#d9c993;font-size:11px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.toast{position:fixed;top:65px;right:8px;background:#10281b;border:1px solid #42755a;border-radius:10px;padding:9px;z-index:80;display:none}
-.toast.show{display:block}.empty{padding:20px;text-align:center;color:#81958a;border:1px dashed #315640;border-radius:12px}
-
-@media(max-width:800px){
-  .g4{grid-template-columns:repeat(2,1fr)}
-  .matches,.teamgrid{grid-template-columns:1fr}
-  .legend{grid-template-columns:1fr 1fr}
-  .roster{grid-template-columns:1fr}
-  .hero{padding:20px 14px}
-}
-
-.hero{
-  position:relative;overflow:hidden;isolation:isolate;min-height:390px;display:flex;
-  flex-direction:column;justify-content:flex-end;border:1px solid #d5ad4f;border-radius:24px;
-  padding:28px 18px;background:#031008;
-  box-shadow:0 0 16px rgba(34,239,158,.20),0 0 45px rgba(0,255,120,.10),inset 0 0 35px rgba(0,0,0,.60)
-}
-.hero::before{
-  content:"";position:absolute;inset:-5%;z-index:-2;
-  background-image:linear-gradient(to bottom,rgba(0,0,0,.08) 0%,rgba(0,10,5,.18) 40%,rgba(0,10,5,.88) 100%),url("file_000000005714820aa8da03b2c67b50bc.png");
-  background-size:cover;background-position:center;animation:dragonMove 10s ease-in-out infinite alternate
-}
-.hero::after{
-  content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle at 15% 70%,rgba(0,255,110,.55),transparent 18%),
-             radial-gradient(circle at 85% 35%,rgba(0,255,145,.45),transparent 20%),
-             radial-gradient(circle at 50% 90%,rgba(34,239,158,.35),transparent 25%);
-  filter:blur(28px);opacity:.65;mix-blend-mode:screen;animation:jadeFire 4s ease-in-out infinite alternate
-}
-.hero>*{position:relative;z-index:3}
-.hero h1{color:#f0cb6c;text-shadow:0 2px 4px #000,0 0 12px rgba(255,210,90,.35),0 0 25px rgba(0,255,120,.20)}
-.hero h2{color:#37f5a5;text-shadow:0 2px 4px #000,0 0 12px rgba(0,255,140,.60);animation:jadeTitle 2.8s ease-in-out infinite alternate}
-.hero p{color:#fff;text-shadow:0 2px 5px #000;font-weight:600}
-.hero .chip{background:rgba(0,18,10,.76);border:1px solid rgba(228,189,96,.75);color:#f0d17d;box-shadow:inset 0 0 8px rgba(0,255,120,.08),0 0 10px rgba(0,255,120,.10);backdrop-filter:blur(4px)}
-@keyframes dragonMove{0%{transform:scale(1.03) translate3d(-1%,0,0);filter:brightness(.88) saturate(1.08)}100%{transform:scale(1.12) translate3d(1%,-1.5%,0);filter:brightness(1.05) saturate(1.22)}}
-@keyframes jadeFire{0%{transform:translate3d(-3%,4%,0) scale(.95) rotate(-2deg);opacity:.42}50%{transform:translate3d(3%,-3%,0) scale(1.05) rotate(2deg);opacity:.72}100%{transform:translate3d(-1%,-6%,0) scale(1.12) rotate(-1deg);opacity:.55}}
-@keyframes jadeTitle{from{text-shadow:0 2px 4px #000,0 0 8px rgba(0,255,140,.35)}to{text-shadow:0 2px 4px #000,0 0 14px rgba(0,255,140,.85),0 0 28px rgba(0,255,100,.35)}}
-@media(max-width:800px){.hero{min-height:410px;padding:22px 16px}.hero::before{background-position:center center}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -15%,#13456c55,transparent 34%),linear-gradient(#020711,#01040a 70%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#d8f5ffcc 0 1px,transparent 1.4px),radial-gradient(circle,#9bdfff88 0 1px,transparent 1.5px);background-size:52px 52px,87px 87px;background-position:0 0,20px 30px;animation:snow 28s linear infinite;opacity:.35}
+@keyframes snow{to{background-position:0 900px,20px 700px}}
+@keyframes heroPan{0%{transform:scale(1.04) translate3d(-1%,0,0)}100%{transform:scale(1.13) translate3d(1.3%,-1.6%,0)}}
+@keyframes glow{0%{opacity:.42;transform:translateX(-3%) scale(.96)}100%{opacity:.72;transform:translateX(3%) scale(1.08)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes shimmer{0%{transform:translateX(-120%) rotate(18deg)}100%{transform:translateX(420%) rotate(18deg)}}
+.top{position:sticky;top:0;z-index:40;background:#020711e8;border-bottom:1px solid #5bbaff30;backdrop-filter:blur(18px)}
+.topin{max-width:1180px;margin:auto;padding:9px 12px;display:flex;gap:10px;align-items:center}
+.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:1000;color:#fff;background:linear-gradient(145deg,#0d3150,#06111f);border:1px solid #d9b049;box-shadow:0 0 22px #29aaff33}
+.brand{min-width:0;flex:1}.brand b{display:block;font-family:Georgia,serif;color:#f2c765;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand small{display:block;color:#93b8d2;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{border:1px solid #4ca8d7;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:900;color:#aee8ff;background:#071a29}
+.wrap{max-width:1180px;margin:auto;padding:10px 10px 95px}.screen{display:none}.screen.active{display:block}
+.hero{position:relative;overflow:hidden;min-height:560px;border:1px solid #dbb04f;border-radius:26px;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 20px;box-shadow:var(--shadow),0 0 45px #19a7ff25;background:#06111c}
+.hero:before{content:"";position:absolute;inset:-5%;z-index:-3;background-image:linear-gradient(to bottom,#03101b18 0%,#06101e1c 36%,#020711ef 93%),url("data:image/webp;base64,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");background-size:cover;background-position:center;animation:heroPan 12s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:-35%;z-index:-2;background:radial-gradient(circle at 24% 72%,#39c6ff66,transparent 18%),radial-gradient(circle at 80% 28%,#ffffff4a,transparent 16%),radial-gradient(circle at 52% 88%,#2e75ff45,transparent 23%);filter:blur(26px);animation:glow 4.5s ease-in-out infinite alternate}
+.hero>*{position:relative;z-index:2}.eyebrow{font-size:11px;font-weight:1000;letter-spacing:2px;color:#9cddff;text-transform:uppercase}.hero h1{margin:4px 0 0;font:800 clamp(38px,9vw,72px)/.92 Georgia,serif;color:#f4d16f;text-shadow:0 3px 3px #000,0 0 20px #68cfff44}.hero h2{margin:8px 0;color:#c7efff;font:700 clamp(16px,4vw,28px) Georgia,serif;text-shadow:0 2px 5px #000}.hero p{max-width:680px;margin:7px 0 14px;color:#e8f7ff;text-shadow:0 2px 4px #000;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{padding:7px 10px;border-radius:999px;border:1px solid #d7aa4f;background:#051522d8;color:#f5d77f;font-size:10px;font-weight:900;backdrop-filter:blur(8px)}
+.section{margin-top:18px}.stitle{display:flex;align-items:center;gap:10px;margin-bottom:9px}.stitle h2{margin:0;color:#f0ca68;font:800 22px Georgia,serif}.stitle:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c3963b,transparent)}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#0b1f33e8,#05101ce8);border:1px solid #3a6f9444;border-radius:16px;padding:12px;box-shadow:0 12px 35px #0004}.card.shine:after{content:"";position:absolute;width:55px;height:180%;top:-40%;left:-100px;background:linear-gradient(90deg,transparent,#ffffff12,transparent);animation:shimmer 8s linear infinite}.grid{display:grid;gap:9px}.g4{grid-template-columns:repeat(4,1fr)}.stat small{color:#91aec4;font-size:10px}.stat strong{display:block;color:#f0ca68;font-size:24px;margin-top:5px}.muted{color:var(--muted)}
+.btn{border:1px solid #35688d;background:#071a2b;color:#fff;border-radius:11px;padding:9px 12px;font-weight:900}.btn.ice{background:linear-gradient(#159fe8,#075888);border-color:#67d6ff}.btn.gold{background:linear-gradient(#c38d2f,#6f4712);border-color:#f2c75d}.btn.red{background:#641e27;border-color:#c84e58}.btn.sm{font-size:11px;padding:6px 8px}.actions{display:flex;flex-wrap:wrap;gap:7px}
+.field{width:100%;background:#04101d;color:#fff;border:1px solid #2d6285;border-radius:10px;padding:9px}.field:focus{outline:2px solid #39bfff55;border-color:#69d5ff}label{display:block;color:#b2ccdd;font-size:10px;margin:8px 0 4px}.notice{border-left:4px solid var(--gold);background:#e4bd6010;padding:9px;border-radius:9px;color:#d8e7f0;font-size:11px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#020711f2;border-top:1px solid #5bbaff30;backdrop-filter:blur(18px)}.navin{max-width:800px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr)}.nav button{border:0;background:none;color:#829caf;padding:7px 1px;font-size:8.5px;font-weight:900}.nav button span{display:block;font-size:18px}.nav button.active{color:#77ddff}
+.sponsor-shell{overflow:hidden;border:1px solid #cfa84966;background:linear-gradient(90deg,#06111e,#0a2138,#06111e);border-radius:16px;padding:8px 0;box-shadow:0 10px 30px #0005}.sponsor-label{text-align:center;font-size:9px;letter-spacing:2px;color:#e8c765;font-weight:1000;margin-bottom:5px}.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.marquee-track{width:max-content;display:flex;gap:10px;align-items:center;animation:marquee 24s linear infinite}.sponsor-pill{display:flex;align-items:center;gap:8px;min-width:190px;background:#071827;border:1px solid #335f7d;border-radius:12px;padding:7px 10px}.sponsor-pill img{width:46px;height:46px;object-fit:contain}.sponsor-pill b{font-size:11px;color:#f5d16c}.sponsor-pill small{display:block;color:#9eb9cb;font-size:8px}.sponsor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.sponsor-card{text-align:center;padding:12px;background:linear-gradient(#0b2035,#06111f);border:1px solid #d4aa4c66;border-radius:16px;box-shadow:0 12px 35px #0005}.sponsor-card img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:12px}.sponsor-card h3{font:800 15px Georgia,serif;color:#f0ca68;margin:8px 0 2px}.sponsor-card small{font-size:9px;color:#9db8ca;letter-spacing:1px}
+.tablewrap{overflow:auto;border:1px solid #2c5d7e;border-radius:15px}table{border-collapse:collapse;width:100%;min-width:780px}th,td{padding:9px 7px;text-align:center;border-bottom:1px solid #244a6266;font-size:12px}th{background:#0b2237;color:#f0cc70;position:sticky;top:0}td.name{text-align:left;font-weight:900}.z1{background:#1fb86b2d}.z2{background:#d9b62e2d}.z3{background:#d676252d}.z4{background:#ca42482d}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.legend div{border:1px solid #ffffff13;border-radius:9px;padding:7px;font-size:10px}.teamcell{display:flex;gap:8px;align-items:center}.logo{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#0b2439;border:1px solid #4f7c99;display:grid;place-items:center;color:#efc966;font-size:9px;font-weight:1000;flex:0 0 auto}.biglogo{width:78px;height:78px;border-radius:18px;object-fit:cover;background:#0b2439;border:1px solid #4f7c99;display:grid;place-items:center;color:#efc966;font-size:18px;font-weight:1000;overflow:hidden}
+.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:3px}.tab{white-space:nowrap;border:1px solid #315d7b;background:#061521;color:#9db6c8;border-radius:999px;padding:8px 11px;font-weight:900}.tab.active{background:#0c6fa9;border-color:#68d7ff;color:#fff}.matches{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.match{background:linear-gradient(160deg,#0a1f33,#05111d);border:1px solid #315f7e;border-radius:15px;padding:11px}.match-top{display:flex;justify-content:space-between;align-items:center}.state{font-size:9px;padding:4px 7px;border-radius:999px;background:#263746}.state.final{background:#145936}.score{font-weight:1000;font-size:22px;color:#f0c966}.teamsline{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0}.home{text-align:right}.away{text-align:left}.seed{font-size:9px;color:#86b9d5}.final-stage{border:1px solid #315f7e;border-radius:16px;padding:11px;margin-bottom:10px;background:#05111d}.final-stage h3{color:#f0c968;margin:0 0 9px;font:800 18px Georgia,serif}.teamgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.teamcard{background:linear-gradient(#091c2e,#05111c);border:1px solid #315e7c;border-radius:15px;padding:11px}.teamcard h3{margin:6px 0;color:#f2cc6c}.roster{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.history{font-size:10px;color:#a9bdca}.history div{padding:5px 0;border-bottom:1px solid #ffffff0b}
+.more-tabs{display:flex;gap:6px;overflow:auto;margin-bottom:10px}.more-panel{display:none}.more-panel.active{display:block}.market-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center}.price{color:#f4ce69;font-weight:1000}.status-ok{color:#65e3a4}.status-pending{color:#ffc75d}.foreign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.foreign-card strong{font-size:22px;color:#76dcff}.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.rule h3{margin:0 0 5px;color:#f1cb68}.rule p{font-size:11px;line-height:1.5;color:#bfd0da;margin:0}.rule ul{margin:6px 0 0;padding-left:18px;color:#bfd0da;font-size:11px;line-height:1.5}
+.modal{position:fixed;inset:0;z-index:80;background:#000d;display:none;align-items:flex-end;justify-content:center;padding:6px}.modal.show{display:flex}.mbox{width:min(930px,100%);max-height:94vh;overflow:auto;background:#071522;border:1px solid #d0a64d;border-radius:20px 20px 10px 10px;padding:13px;box-shadow:0 -20px 60px #000b}.mhead{display:flex;align-items:center;gap:8px}.mhead h3{flex:1;color:#f2cc6d;margin:6px 0 12px}.toast{position:fixed;right:8px;top:68px;z-index:100;display:none;background:#0c2535;border:1px solid #4c91b6;border-radius:11px;padding:10px;max-width:320px}.toast.show{display:block}.empty{padding:22px;text-align:center;color:#8eaabd;border:1px dashed #315d7c;border-radius:13px}
+.footer{text-align:center;color:#728da0;font-size:9px;margin-top:24px;padding:20px 5px}.footer b{color:#d5b355}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,1fr)}.matches,.teamgrid{grid-template-columns:1fr}.sponsor-grid{grid-template-columns:repeat(2,1fr)}.rules{grid-template-columns:1fr}.foreign-grid{grid-template-columns:1fr 1fr}.hero{min-height:520px}.roster{grid-template-columns:1fr}.market-row{grid-template-columns:1fr 1fr}.market-row>*:last-child{grid-column:1/-1}.brand small{max-width:230px}}
+@media(max-width:480px){.hero{min-height:500px;padding:22px 15px}.hero h1{font-size:42px}.sponsor-grid{grid-template-columns:1fr 1fr}.sponsor-card{padding:8px}.foreign-grid{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}.nav button{font-size:8px}.nav button span{font-size:17px}.market-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><div class="mark">龍</div><div class="brand"><b>DRAKARION POKAL 3</b><small>Dinastía del Dragón de Jade</small></div><div class="live" id="modeBadge">🌐 EN VIVO</div></div></header>
+<header class="top"><div class="topin"><div class="mark">❄️</div><div class="brand"><b>DRAKARION POKAL IV</b><small>El Reino Invernal del Dragón Blanco</small></div><div class="badge" id="modeBadge">🌐 EN VIVO</div></div></header>
 
 <nav class="nav"><div class="navin">
-  <button data-s="home" class="active"><span>🐉</span>Inicio</button>
-  <button data-s="table"><span>🏆</span>Tabla</button>
-  <button data-s="rounds"><span>⚔️</span>Fechas</button>
-  <button data-s="finals"><span>👑</span>Finales</button>
-  <button data-s="teams"><span>🛡️</span>Equipos</button>
-  <button data-s="market"><span>💰</span>Mercado</button>
-  <button data-s="settings"><span>⚙️</span>Ajustes</button>
+<button data-s="home" class="active"><span>🐉</span>Inicio</button>
+<button data-s="table"><span>🏆</span>Tabla</button>
+<button data-s="rounds"><span>⚔️</span>Fechas</button>
+<button data-s="finals"><span>👑</span>Finales</button>
+<button data-s="teams"><span>🛡️</span>Equipos</button>
+<button data-s="more"><span>☰</span>Más</button>
 </div></nav>
 
 <main class="wrap">
 <section id="home" class="screen active">
   <div class="hero">
-    <h1>DRAKARION POKAL 3</h1>
-    <h2>DINASTÍA DEL DRAGÓN DE JADE</h2>
-    <p>20 clanes · 5 fechas · 10 vs 10 · resultados online en tiempo real.</p>
-    <div class="chips"><span class="chip">20 EQUIPOS</span><span class="chip">5 FECHAS</span><span class="chip">10 VS 10</span><span class="chip">3–1–0</span></div>
+    <div class="eyebrow">EDICIÓN IV · TEMPORADA 2026–2027</div>
+    <h1>DRAKARION<br>POKAL IV</h1>
+    <h2>EL REINO INVERNAL DEL DRAGÓN BLANCO</h2>
+    <p>20 comunidades · 5 fechas · Playoffs · Octavos · Cuartos · Semifinales · Gran Final.</p>
+    <div class="chips"><span class="chip">20 COMUNIDADES</span><span class="chip">5 FECHAS</span><span class="chip">US$ 700 CAMPEÓN</span><span class="chip">1 DIC 2026 — 10 FEB 2027</span></div>
   </div>
-  <div class="section"><div class="stitle"><h2>Estado del torneo</h2></div><div id="stats" class="grid g4"></div></div>
+  <div class="section"><div class="sponsor-shell"><div class="sponsor-label">✦ SPONSORS OFICIALES ✦</div><div class="marquee"><div class="marquee-track" id="sponsorMarquee"></div></div></div></div>
+  <div class="section"><div class="stitle"><h2>Estado del reino</h2></div><div id="stats" class="grid g4"></div></div>
   <div class="section"><div class="stitle"><h2>Últimos resultados</h2></div><div id="latest" class="matches"></div></div>
+  <div class="section"><div class="stitle"><h2>Patrocinadores oficiales</h2></div><div id="homeSponsors" class="sponsor-grid"></div></div>
 </section>
 
 <section id="table" class="screen">
-  <div class="stitle"><h2>Clasificación general</h2></div>
-  <div class="card">
-    <div class="tablewrap"><table><thead><tr><th>POS</th><th>EQUIPO</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DIF</th><th>PTS</th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <div class="legend">
-      <div class="z1">🟢 1–4</div>
-      <div class="z2">🟡 5–8</div>
-      <div class="z3">🟠 9–16</div>
-      <div class="z4">🔴 17–20</div>
-    </div>
-    <div class="actions" style="margin-top:8px"><button class="btn gold" id="pngTable">📸 Descargar tabla PNG</button></div>
-  </div>
+ <div class="stitle"><h2>Clasificación general</h2></div>
+ <div class="card shine"><div class="tablewrap"><table><thead><tr><th>POS</th><th>EQUIPO</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DIF</th><th>PTS</th></tr></thead><tbody id="tbody"></tbody></table></div>
+ <div class="legend"><div class="z1">🟢 1–4 · Directos a cuartos</div><div class="z2">🟡 5–8 · Directos a octavos</div><div class="z3">🟠 9–16 · Playoffs</div><div class="z4">🔴 17–20 · Eliminados</div></div></div>
 </section>
 
 <section id="rounds" class="screen">
-  <div class="stitle"><h2>Fechas</h2></div>
-  <div id="tabs" class="tabs"></div>
-  <div class="actions" style="margin:8px 0"><button class="btn gold" id="pngRound">📸 Descargar fecha PNG</button></div>
-  <div id="roundMatches" class="matches"></div>
+ <div class="stitle"><h2>5 Fechas</h2></div><div class="notice">Los emparejamientos se cargan manualmente desde ADMIN. La tabla se calcula automáticamente: victoria 3 pts · empate 1 · derrota 0.</div>
+ <div id="roundTabs" class="tabs" style="margin-top:9px"></div><div id="roundMatches" class="matches" style="margin-top:9px"></div>
 </section>
 
-<section id="finals" class="screen"><div class="stitle"><h2>Fase final</h2></div><div id="finalWrap"></div></section>
+<section id="finals" class="screen">
+ <div class="stitle"><h2>Camino a la corona</h2></div><div class="notice">Formato: 1.º–4.º esperan en cuartos · 5.º–8.º esperan en octavos · 9.º–16.º juegan Playoffs · 17.º–20.º quedan eliminados.</div>
+ <div class="actions" style="margin:9px 0"><button id="seedBtn" class="btn gold" style="display:none">✨ Generar llaves desde la tabla</button></div><div id="finalWrap"></div>
+</section>
 
 <section id="teams" class="screen">
-  <div class="stitle"><h2>Equipos</h2></div>
-  <input id="search" class="field" placeholder="Buscar equipo o jugador…">
-  <div id="teamGrid" class="teamgrid" style="margin-top:8px"></div>
+ <div class="stitle"><h2>20 Comunidades</h2></div><input id="teamSearch" class="field" placeholder="Buscar equipo o jugador…"><div id="teamGrid" class="teamgrid" style="margin-top:9px"></div>
 </section>
 
-<section id="market" class="screen">
-  <div class="stitle"><h2>💰 Mercado de fichajes</h2></div>
-  <div class="notice" style="margin-bottom:8px">Movimientos oficiales por clan. Los espectadores pueden verlos; solo el administrador puede editarlos.</div>
-  <div id="marketGrid" class="teamgrid"></div>
+<section id="more" class="screen">
+ <div class="stitle"><h2>Centro del torneo</h2></div>
+ <div class="more-tabs">
+  <button class="tab active" data-more="market">💰 Fichajes</button>
+  <button class="tab" data-more="foreigners">🌍 Extranjeros</button>
+  <button class="tab" data-more="nicks">✏️ Nick</button>
+  <button class="tab" data-more="accounts">🔄 Cuentas</button>
+  <button class="tab" data-more="sponsors">💎 Sponsors</button>
+  <button class="tab" data-more="rules">📖 Reglamento</button>
+  <button class="tab" data-more="admin">⚙️ Admin</button>
+ </div>
+ <div id="more-market" class="more-panel active"><div class="stitle"><h2>Mercado de fichajes</h2></div><div class="actions" style="margin-bottom:9px"><button id="addTransferBtn" class="btn ice" style="display:none">＋ Registrar fichaje</button></div><div id="transferList" class="grid"></div></div>
+ <div id="more-foreigners" class="more-panel"><div class="stitle"><h2>Cupos extra extranjeros</h2></div><div class="notice">Hasta 4 jugadores fuera de América sin costo. Desde el 5.º: US$ 15 por jugador adicional.</div><div id="foreignGrid" class="foreign-grid" style="margin-top:9px"></div></div>
+ <div id="more-nicks" class="more-panel"><div class="stitle"><h2>Cambios de nick</h2></div><div class="actions" style="margin-bottom:9px"><button id="addNickBtn" class="btn ice" style="display:none">＋ Registrar cambio</button></div><div id="nickList" class="grid"></div></div>
+ <div id="more-accounts" class="more-panel"><div class="stitle"><h2>Cambios de cuenta</h2></div><div class="actions" style="margin-bottom:9px"><button id="addAccountBtn" class="btn ice" style="display:none">＋ Registrar cambio</button></div><div id="accountList" class="grid"></div></div>
+ <div id="more-sponsors" class="more-panel"><div class="stitle"><h2>⭐ Sponsors oficiales</h2></div><div class="notice">Visibilidad permanente en la web oficial de Drakarion Pokal IV.</div><div id="sponsorGrid" class="sponsor-grid" style="margin-top:10px"></div></div>
+ <div id="more-rules" class="more-panel"><div class="stitle"><h2>Reglamento resumido</h2></div><div class="rules" id="rulesGrid"></div></div>
+ <div id="more-admin" class="more-panel"><div class="stitle"><h2>Administración</h2></div><div id="loginBox" class="card"><div class="notice">Los visitantes solo pueden consultar. Inicia sesión para editar.</div><label>Correo</label><input id="email" class="field" type="email"><label>Contraseña</label><input id="pass" class="field" type="password"><button id="loginBtn" class="btn ice" style="margin-top:9px">🔐 Entrar</button></div><div id="adminBox" class="card" style="display:none"><div class="notice">Modo administrador activo. Pokal 4 usa documentos propios y no modifica los datos históricos del Pokal 3.</div><div class="actions" style="margin-top:10px"><button id="initBtn" class="btn gold">❄️ Inicializar Pokal 4</button><button id="resetBtn" class="btn red">♻️ Reiniciar Pokal 4</button><button id="logoutBtn" class="btn">Salir</button></div><div id="audit" class="history" style="margin-top:12px"></div></div></div>
 </section>
 
-<section id="settings" class="screen">
-  <div class="stitle"><h2>Administración</h2></div>
-  <div class="card">
-    <div id="loginBox">
-      <div class="notice">Los espectadores solo ven. Para editar, entra con tu cuenta de Firebase.</div>
-      <label>Correo</label><input id="email" class="field" type="email">
-      <label>Contraseña</label><input id="pass" class="field" type="password">
-      <button id="loginBtn" class="btn jade" style="margin-top:8px">🔐 Entrar</button>
-    </div>
-    <div id="adminBox" style="display:none">
-      <div class="notice">Modo administrador. Los cambios se publican en Firebase.</div>
-      <div class="actions" style="margin-top:8px"><button id="publishBtn" class="btn jade">☁️ Publicar ahora</button><button id="logoutBtn" class="btn red">Salir</button></div>
-      <div id="saved" style="margin-top:8px;color:var(--muted);font-size:11px"></div>
-    </div>
-  </div>
-  <div class="section"><div class="stitle"><h2>Registro</h2></div><div class="card history" id="audit"></div></div>
-</section>
+<div class="footer"><b>DRAKARION POKAL IV</b> · El Reino Invernal del Dragón Blanco · Organización general: Hundertwasser</div>
 </main>
 
-<div class="modal" id="teamModal"><div class="mbox"><div class="mhead"><h3 id="teamTitle">Equipo</h3><button class="btn sm" data-close="teamModal">✕</button></div><div id="teamEdit"></div></div></div>
-<div class="modal" id="matchModal"><div class="mbox"><div class="mhead"><h3 id="matchTitle">Enfrentamiento</h3><button class="btn sm" data-close="matchModal">✕</button></div><div id="matchEdit"></div></div></div>
-<div class="modal" id="marketModal"><div class="mbox"><div class="mhead"><h3 id="marketTitle">Mercado</h3><button class="btn sm" data-close="marketModal">✕</button></div><div id="marketEdit"></div></div></div>
-<div id="toast" class="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><div class="mhead"><h3 id="modalTitle">Editar</h3><button class="btn sm" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
-const firebaseConfig={
-  apiKey:"AIzaSyBqTvdD_ebuteHF9GbL-UPnk0YWLp0Xh1Y",
-  authDomain:"drakarion-pokal-3.firebaseapp.com",
-  projectId:"drakarion-pokal-3",
-  storageBucket:"drakarion-pokal-3.firebasestorage.app",
-  messagingSenderId:"218320887912",
-  appId:"1:218320887912:web:02f58d43a54349fec15bdd"
-};
-
+const firebaseConfig={apiKey:"AIzaSyBqTvdD_ebuteHF9GbL-UPnk0YWLp0Xh1Y",authDomain:"drakarion-pokal-3.firebaseapp.com",projectId:"drakarion-pokal-3",storageBucket:"drakarion-pokal-3.firebasestorage.app",messagingSenderId:"218320887912",appId:"1:218320887912:web:02f58d43a54349fec15bdd"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const REF=doc(db,"tournament","main");
-const LOGOS_REF=doc(db,"tournament","logos");
-const ROSTERS_REF=doc(db,"tournament","rosters");
-const TRANSFERS_REF=doc(db,"tournament","transfers");
-
-const names=["Goltyn","The Best","Dogos","Taruzz","Legendarios","VIP Family","AFL","Hernandez","Resistencia","Gods Nahi","Rumbo a LATAM","Requiem","El Congreso","God Level","Vortex","HSV 98 Prime","Halcones","Team Titan","HSV 98","Gods Plan"];
-const f1=[["Goltyn","The Best"],["Dogos","Taruzz"],["Legendarios","VIP Family"],["AFL","Hernandez"],["Resistencia","Gods Nahi"],["Rumbo a LATAM","Requiem"],["El Congreso","God Level"],["Vortex","HSV 98 Prime"],["Halcones","Team Titan"],["HSV 98","Gods Plan"]];
-const screens=new Set(["home","table","rounds","finals","teams","market","settings"]);
-let state=null,logoMap={},rosterMap={},transferMap={},admin=false,currentRound=1,activeScreen=screens.has(location.hash.slice(1))?location.hash.slice(1):"home";
-
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const MAIN_REF=doc(db,"tournament","pokal4_main"),ROSTERS_REF=doc(db,"tournament","pokal4_rosters"),LOGOS_REF=doc(db,"tournament","pokal4_teamlogos"),TRANSFERS_REF=doc(db,"tournament","pokal4_transfers"),FOREIGN_REF=doc(db,"tournament","pokal4_foreigners"),NICKS_REF=doc(db,"tournament","pokal4_nicks"),ACCOUNTS_REF=doc(db,"tournament","pokal4_accounts");
+const TEAMS=["Halcones GOLTYN","HSV98","AFL","Soberanos","Vortex Dogos","THE Six GODS","Team Hernández","Hernández","Chongueros","ØG eSports","Valhalla","Godplans academy","Thunders over Legends","Congreso","HSV98 Prime","Inti Warriors","GODLEVEL","Messiteca","HGK","The Best"];
+const SPONSORS=[
+ {name:"HSV98",img:"data:image/webp;base64,UklGRrgFAABXRUJQVlA4IKwFAAAQGgCdASpQAFAAPzmGtFevKaUjut28AeAnCWwAwgdV1ruMSctX70B6XP9Ju9ueJ06CBLNT0xndHiEOF4OuuXM4V897gP7WYFr/MjFWcGKdOHZpwEqN761UyQeaPoy+ulgbQOVxoZc6wAq7qLeQYgpum6jQroOkif4E35vQreDeQWcYdMaSyCRCX+MIx1j+J+ncdkvH8ZSMW0Wat4GCAeKvwRYlmXgFL1Xq4x0TgqSML+slEuo2VcaYjcJrtkfmAhvKPR5kuyINEj40I//47CU4V9vp4RaqlLAAAP75CgmA97l8/cuID6wTnxG2/ozS7THxhYfWGZvwaEjE75oplB3JD8or+YJYePhxlBfnK0igHZVWtBHVhyALOaxZ9z8rQIV1DJlwEK5kKoA31J1erwviG/2y3/6vCAhLdwExx3LkTbZzEUAZzYyP0W6xx25LxhnkfB3XBwfZjEUhKQj0/czeDfn72fpmFpemIadwnVSB1Zgh0tBh/NqUQfFSgA+k4+AI35hhvEskmcBHiWHu/A6o210yPJovudC03+MG0SCGoDinBxD1BjcH7m07Zq3S8hvrK8j6f8Edhd0mynOFTM10n5CGxRSo8pH6loRE5cDGAjPTR4OndHEitu65diRJzK6xMNWIEcQN6g1I1hWUth4/vfLIv+nkKQQqEoFk6QdVEgU2RUP5lfdFBJqidun+hypRciMlu6IFtPELFbn9AW2RpLD5j9D5+2G+zziLyAqfsTQwqwSeizEnSdlpDlikZ8Q5wcsJFgnbLdnX35WV84VS3AUv9aDkkv1XSpCCGHzknANdardZnIS9JlPt13/p880DyA9mQ4c9MqMAKgva5NBp+qyAcN9HMCk9dBxAEqLxQlbaywLDfSWGrHqgaHPgq21XZBGG9Ki5yGT49HPBpUA73sfo+xvFo9nYIk/Q7kzqRuqJxuXjuMIPO/dXlCommP4yoJQBoeJ9xxLlVz+9SVTunXPzkJxLuH5qz7/KsKrLWao55+DuM1zKrChGJ3HVURmCcvu1uJwIAPqwNjLnKZHzhwWlN31GbLR/r6g1o3TphDz5ZQdDKcLbfNuiNqVuH1lu5oFrgnlqNqda3fc9lOC08pLVIWjipbRGW8pR7GhGKc5OInlj1WM+jaEDoIK3x7hYN9/wdAn4cqdME7l10uHxObYOoPgoU+7NCV9N0MoQCqSVJC0Lf2AjfWUnb1ZQAlvVYlywTLUDSl1DdhnXOTfIGjsio7GA/K8BOI9YwGhJRqbnVD/HaA0YxEf8MwwHJXhrAwueCAX4vcCsn2WyyRiZJhQ5cwGuUfEbDuAne8GHaAUae+B/lEUO2AbCybFmuUA+q/zwiGUFFRJ8yjJNZQkSilkoV+B0tyDv+9jcZo+73ZpFXbH4Tmc8Iq1pk9IiOILw5+yGRTaT8RfZ9U7ok5fhhCu422X6CGepbV1KiZqcUZ87GDli0cQ49jI/LzcVzuZ3vv+e8FRrz+SpuPazpjAiTho/n104hkfzMEidWHkpMMXM4AP+MZy8NI3KUxZe4zmNoTKshgYv6ZmKTvPhS+WiezxhvP9wcC5LXOyxX9fMiDB89Es/FZq1jkcC1FuZQO4SDD0VjkUhDjVv4XkTIzgkwt/sQjkmqT4rwuq51OLXxuTZt8hYXzQAVpW9M7s3ImIXRHkCO17EaFe7SpKihKXbe3DE2BfnmFHk9K163qTRH1zcfW5cUIFNJVvSZoEbJxPQSVQl60QF/mVWSt9QibaV37wDAMcn7t6LeOyWw42M8DKz4EOySsJU8Vm+oxg4EBu2UXMkTpPSSyuaSo+ZD7ZJJ/zp6ED8kmQ4ukpsP5iaxX1XQoPxAt+xqB0OyCfF3V8evbV1yHmXvwVTYgCzuG3mRuZxaNJCEw1TWpZzpv8w7fJm9IkenejSckX6CKnQy7SJroQgAOlJ4QLoAAA="},{name:"Team Hernández",img:"data:image/webp;base64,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"},{name:"The Best",img:"data:image/webp;base64,UklGRuYFAABXRUJQVlA4INoFAAAwGgCdASpQAFAAPzmAtVevKCUjut58AeAnCWwAybvV7lzjZnO16Pjt7OeU9C+8fQJPq3JQvEa+jI6ciOSlajfQD+1m7utLzivVURauCPQkQwJRa2ryGNsMCIF7GroJnTOJM+YwMBogRclV1WLAzqJ9LzzjjCmORp+mnBjdbNASDBi04GfLy26VS8rIPyhO+ciE38YK4iI0PQfbeWt5Cynp81ZrLAfk5rnSnLWX2c2jR/+GYH5lY9Qylc6dSxnsyq05b386cdxdPqNUxxuoQxGD/TQNTHTnwNuwAAD++QoWs3KdD1aikgAt6yIRmXeLs082zSYPOX3V00wUnhVsrVnhfsCPQOSjt4iXWTy43yeFVC1u6SKEZ22JoFzIrfYtF1BQAGH/yO4VV4rvgQE049E5Wsj++RswcrpVF/4Xnen338UvR5xk+V3VVfu9sJgkxD/W160VADIdx/WEHtYRz5Z61D4tvisMUpABljxcHC4gv7a8EUbdM1tNovjgYIZSrctNFNahCiw45m7JuaiVhtQzTnG7PEbHeUIgYKWlGLKP0oocTWxBXU9n/fJPllorXd2O2H/5HfZVwJn4pwAOUBVdUNnEs5zwmDOmNCCOag65OdcqjdbUk9kknZLS9Ez9xz7uwSyK/pKe029r9vxacNYEqBT0DtpjsZqKUVahDoDRSQ0ozJU+ElhtN4JvTSoZVNiiq6Yr+TYkMrnOdQKtNWXRM5g7iVwgx/L5i5pLmExk7CEnzAjU6BhZuQm7NH/MLJrXgazmkdbjJVMAKN1cDQ3kCHaCs8QHCTct7/7ML2Ez/gxXZgG6Ui+AEbfep9tj18BoxIGQwCVSKLt8hw/vAnxa2+L9eVZpadE+QRUfmjQ2WG26MOkW94hX75NtHF9RSA1XmUyQDkX4o/wq8ozCK3Es6DVUEJO1M2TNDHKjdU53TVxoKBG/V6wP/GAIV9At3998SCLruJbNxgYVUMR4vSfCoZLI3LXdMinuC8LnWYoBAOHnzT5G1jHibDROkMZUMd6v8iTxA/PXPYiBLG+uwPUI9tyA2dbFowFuKqC0aVATrIb0+Ed+3IRgt5rIs08oitQtN2hDtxFnLngwCGqxLUrhYqderRLDnsI+msd+I3cwvfgubZtub4z3S0kK2IKTHnS7am1Lrf8KC2PaH4eCJYyr9F3sG7OUe5PCu3G52IiyZ0jwfjobmUSTpME9g+0uVvDVIc6XaImYdqSc5KD5wtbzDxtucvNWfCBNFfMMMy7LVmST/P26pnfeNQMOevHewNlliuotlxqKnqXQwo4kaX9GxyRX/ln0CRFVupCkEwcPwyDsEcuVLxAuXxShm7K037clpVf4YuAKJoWin87Qu2HNFoZVcypGJDBOJhdUG9tGCJo5M16jTeNfNtbNwwsfWoGXS5duwzi1hTcF5pW4nuLLmao3gqp0dnJO1Qy0L1PYEi1sT5jZ3WZKjv1581FdCvIqG7fZOg49wtUnGVm/4ZjM9++trZRdCMXQrI9SYkIwPk5wbJOnnrEcfL9YQ4RddmFV+bEFtBKaI55xteOma8ol6P7eY15b3gjhlCVOpi9bWFXkP1mrmIxsYKE2qoFBt2SOSaSNJF8+SKfV1OpaPVNPdLtfIjshlE0QpltKgQyiaeQkhd24XdoaAhruyYFcy8omlOC16kzvSUye7QqGxsNbUrIPz8mpmiPuPvPvnjjHmvEQKAnv7mxN9N6wH8/e5T+D3MvUqLbmh5HxF0qRIdaSKSQrFbI592t+8brzGyts93+zmOFDljUp4/3SFQXvyD8nTAqhnopqK2aVaLOgTT7ph9ngdKIegQKR9GK8dFeSp2dI6iYWfx1estz9wy4RoMj/APnj9cCRWxuRc/bgFxhGNbb8A2yWMZ9tRG++6OGqKO34qyeY2YYvQ+ZqvRhKP+w0ZxARdLm4/JthdwIEI0CJwD3l0X/j8c8Gd933msK52udZl02Mik0/HZolcic0AINLT5lv/XogAAAA"},{name:"Vortex",img:"data:image/webp;base64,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"},{name:"HGK",img:"data:image/webp;base64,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"}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const clone=o=>JSON.parse(JSON.stringify(o));
-const initials=n=>(n||"?").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-const teamByName=n=>state?.teams?.find(t=>t.name===n);
-const logoHTML=(name,cls="logo")=>logoMap[name]?`<img class="${cls}" src="${logoMap[name]}" alt="${esc(name)}">`:`<span class="${cls}">${esc(initials(name))}</span>`;
-
-function bm(ph,r,p){
-  return{id:uid(),phase:ph,round:r,home:p?.[0]||"",away:p?.[1]||"",status:"pending",ffWinner:"",duels:Array.from({length:10},()=>({hp:"",ap:"",hg:0,ag:0})),updatedAt:null}
-}
-function def(){
-  return{
-    teams:names.map(n=>({name:n,players:Array.from({length:12},(_,i)=>"Jugador "+(i+1))})),
-    rounds:Array.from({length:5},(_,r)=>Array.from({length:10},(_,i)=>bm("swiss",r+1,r===0?f1[i]:null))),
-    finals:{playoff:Array.from({length:4},()=>bm("playoff",1)),quarter:Array.from({length:4},()=>bm("quarter",1)),semi:Array.from({length:2},()=>bm("semi",1)),final:[bm("final",1)]},
-    audit:[{at:new Date().toISOString(),text:"Torneo creado"}],
-    lastSaved:null
-  }
-}
-function normalizeState(s){
-  if(!s||!Array.isArray(s.teams)||!Array.isArray(s.rounds))s=def();
-  const oldTeams=Array.isArray(s.teams)?s.teams:[];
-  for(const t of oldTeams){if(t?.name&&t?.logo&&!logoMap[t.name])logoMap[t.name]=t.logo}
-  s.teams=names.map(n=>{
-    const t=oldTeams.find(x=>x.name===n);
-    let players=Array.isArray(rosterMap[n])?rosterMap[n].slice(0,12):Array.isArray(t?.players)?t.players.slice(0,12):[];
-    while(players.length<12)players.push("Jugador "+(players.length+1));
-    return{name:n,players}
-  });  s.audit=Array.isArray(s.audit)?s.audit:[];
-  s.finals=s.finals||def().finals;
-  return s;
-}
-function cleanState(){const p=clone(state);p.teams=p.teams.map(t=>({name:t.name,players:t.players.slice(0,12)}));return p}
-function finished(m){return m.status==="final"||m.status==="ff"}
-function score(m){
-  if(m.status==="ff")return m.ffWinner===m.home?[1,0]:m.ffWinner===m.away?[0,1]:[0,0];
-  return(m.duels||[]).reduce((a,d)=>[a[0]+(+d.hg||0),a[1]+(+d.ag||0)],[0,0])
-}
-function stand(){
-  let o=Object.fromEntries(names.map(n=>[n,{name:n,pj:0,pg:0,pe:0,pp:0,gf:0,gc:0,dif:0,pts:0}])),
-      ms=state.rounds.flat().filter(finished);
-  for(const m of ms){
-    if(!o[m.home]||!o[m.away])continue;
-    let[a,b]=score(m),h=o[m.home],v=o[m.away];
-    h.pj++;v.pj++;h.gf+=a;h.gc+=b;v.gf+=b;v.gc+=a;
-    if(a>b){h.pg++;v.pp++;h.pts+=3}
-    else if(a<b){v.pg++;h.pp++;v.pts+=3}
-    else{h.pe++;v.pe++;h.pts++;v.pts++}
-  }
-  Object.values(o).forEach(x=>x.dif=x.gf-x.gc);
-  return Object.values(o).sort((x,y)=>y.pts-x.pts||y.dif-x.dif||y.gf-x.gf||x.gc-y.gc||x.name.localeCompare(y.name))
-}
-function z(i){return i<4?"z1":i<8?"z2":i<16?"z3":"z4"}
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36),initials=n=>n.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+let admin=false,state=null,rosters={},logos={},transfers=[],foreigners={},nickChanges=[],accountChanges=[],activeScreen="home",activeMore="market",currentRound=1;
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>$("#toast").classList.remove("show"),3600)}
-function errText(e){
-  const code=String(e?.code||"error").replace(/^firestore\//,"");
-  if(code.includes("permission-denied"))return"Firebase rechazó el permiso de guardado (permission-denied)";
-  if(code.includes("resource-exhausted"))return"El dato es demasiado grande para Firebase";
-  if(code.includes("invalid-argument"))return"Firebase rechazó un dato inválido";
-  return`Error ${code}: ${String(e?.message||"").slice(0,90)}`
-}
-
-function navigate(id,setHash=true){
-  if(!screens.has(id))id="home";
-  activeScreen=id;
-  $$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
-  $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===id));
-  if(setHash&&location.hash!==`#${id}`)history.replaceState(null,"",`#${id}`)
-}
-window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),false));
-
-function card(m){
-  let[a,b]=score(m),has=(m.duels||[]).some(d=>d.hg||d.ag);
-  const home=m.home||"Por definir",away=m.away||"Por definir";
-  return`<div class="match"><div class="mt"><span class="state ${m.status}">${m.status==="final"?"Finalizado":m.status==="ff"?"FF":"Pendiente"}</span><span class="score">${finished(m)||has?a+" – "+b:"—"}</span></div><div class="teamsline"><div class="home"><span>${esc(home)}</span> ${m.home?logoHTML(m.home):""}</div><b>VS</b><div class="away">${m.away?logoHTML(m.away):""} <span>${esc(away)}</span></div></div>${admin?`<button class="btn sm jade" onclick="openMatch('${m.id}')">Editar</button>`:""}</div>`
-}
-
-function render(){
-  if(!state)return;
-  let st=stand(),done=state.rounds.flat().filter(finished);
-  $("#stats").innerHTML=[["Líder",st[0]?.name||"—"],["Fecha",Math.min(5,(state.rounds.findIndex(r=>r.some(m=>!finished(m)))+1)||5)+"/5"],["Finalizados",done.length+"/50"],["Equipos","20"]]
-    .map(x=>`<div class="card stat"><small>${x[0]}</small><strong style="font-size:${String(x[1]).length>14?"16px":"24px"}">${esc(x[1])}</strong></div>`).join("");
-  $("#latest").innerHTML=done.length?[...done].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).slice(0,6).map(card).join(""):`<div class="empty">Sin resultados todavía.</div>`;
-  $("#tbody").innerHTML=st.map((x,i)=>`<tr class="${z(i)}"><td>${i+1}</td><td class="name"><div class="teamcell">${logoHTML(x.name)}<span>${esc(x.name)}</span></div></td><td>${x.pj}</td><td>${x.pg}</td><td>${x.pe}</td><td>${x.pp}</td><td>${x.gf}</td><td>${x.gc}</td><td>${x.dif>0?"+":""}${x.dif}</td><td><b>${x.pts}</b></td></tr>`).join("");
-  renderRound();
-  $("#finalWrap").innerHTML=[["playoff","PLAYOFFS"],["quarter","CUARTOS"],["semi","SEMIFINALES"],["final","GRAN FINAL"]]
-    .map(([k,t])=>`<div class="finalstage"><h3>${t}</h3><div class="matches">${(state.finals[k]||[]).map(card).join("")}</div></div>`).join("");
-  renderTeams($("#search").value||"");
-  renderMarket();
-  $("#audit").innerHTML=(state.audit||[]).slice(0,20).map(a=>`<div>${new Date(a.at).toLocaleString()}<br>${esc(a.text)}</div>`).join("");
-  $("#saved").textContent=state.lastSaved?"Última publicación: "+new Date(state.lastSaved).toLocaleString():"";
-  navigate(activeScreen,false)
-}
-
-function renderRound(){
-  $("#tabs").innerHTML=Array.from({length:5},(_,i)=>`<button class="tab ${currentRound===i+1?"active":""}" onclick="selRound(${i+1})">Fecha ${i+1}</button>`).join("");
-  $("#roundMatches").innerHTML=state.rounds[currentRound-1].map(card).join("")
-}
-window.selRound=n=>{currentRound=n;renderRound();navigate("rounds")}
-
-function renderTeams(q=""){
-  q=q.toLowerCase();
-  $("#teamGrid").innerHTML=state.teams.filter(t=>!q||t.name.toLowerCase().includes(q)||t.players.some(p=>p.toLowerCase().includes(q))).map(t=>`
-    <div class="teamcard">
-      ${logoHTML(t.name,"biglogo")}
-      <h3>${esc(t.name)}</h3>
-      <div class="history">${t.players.filter(Boolean).length}/12 jugadores</div>
-      <button class="btn sm gold" onclick="openRoster('${encodeURIComponent(t.name)}')">👥 Ver plantilla</button>
-      ${admin?`<button class="btn sm jade" onclick="openTeam('${encodeURIComponent(t.name)}')">✏️ Editar equipo</button>`:""}
-    </div>`).join("")
-}
-$("#search").oninput=e=>renderTeams(e.target.value);
-
-function renderMarket(){
-  $("#marketGrid").innerHTML=names.map(name=>{
-    const m=transferMap[name]||{joined:[],left:[]};
-    return`<div class="teamcard">
-      ${logoHTML(name,"biglogo")}
-      <h3>${esc(name)}</h3>
-      <div style="margin-top:10px">
-        <b class="market-in">🟢 ENTRARON</b>
-        <div class="history">${m.joined.length?m.joined.map(p=>`<div>+ ${esc(p)}</div>`).join(""):"<div>Sin fichajes</div>"}</div>
-      </div>
-      <div style="margin-top:10px">
-        <b class="market-out">🔴 SALIERON</b>
-        <div class="history">${m.left.length?m.left.map(p=>`<div>− ${esc(p)}</div>`).join(""):"<div>Sin salidas</div>"}</div>
-      </div>
-      ${admin?`<button class="btn sm jade" onclick="editMarket('${encodeURIComponent(name)}')">✏️ Editar mercado</button>`:""}
-    </div>`
-  }).join("")
-}
-
-window.editMarket=enc=>{
-  if(!admin){toast("Solo administrador");return}
-  const name=decodeURIComponent(enc);
-  const m=transferMap[name]||{joined:[],left:[]};
-
-  $("#marketTitle").textContent=name+" · Mercado";
-  $("#marketEdit").innerHTML=`
-    <label>🟢 ENTRARON — un jugador por línea</label>
-    <textarea id="marketJoined" class="field" rows="6">${esc(m.joined.join("\n"))}</textarea>
-    <label>🔴 SALIERON — un jugador por línea</label>
-    <textarea id="marketLeft" class="field" rows="6">${esc(m.left.join("\n"))}</textarea>
-    <button id="saveMarketBtn" class="btn jade" style="margin-top:10px">💾 Guardar mercado</button>
-  `;
-
-  $("#saveMarketBtn").onclick=async()=>{
-    const joined=$("#marketJoined").value.split("\n");
-    const left=$("#marketLeft").value.split("\n");
-    if(await saveTransferOnly(name,joined,left))$("#marketModal").classList.remove("show")
-  };
-  $("#marketModal").classList.add("show")
-};
-
-window.openRoster=enc=>{
-  const n=decodeURIComponent(enc),t=teamByName(n);
-  if(!t)return;
-  $("#teamTitle").textContent=n+" · Plantilla";
-  $("#teamEdit").innerHTML=`
-    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
-      ${logoHTML(n,"biglogo")}
-      <div><h3 style="margin:0;color:#e4bd60">${esc(n)}</h3><div>Plantilla oficial · 12 jugadores</div></div>
-    </div>
-    <div class="roster">
-      ${t.players.slice(0,12).map((p,i)=>`
-        <div class="card" style="padding:9px">
-          <small style="color:#91a99b">Jugador ${i+1}</small>
-          <div style="font-weight:800;margin-top:3px">${esc(p||"Sin registrar")}</div>
-        </div>`).join("")}
-    </div>`;
-  $("#teamModal").classList.add("show")
-};
-
-async function commitMain(msg){
-  const payload=cleanState(),at=new Date().toISOString();
-  payload.lastSaved=at;
-  payload.audit=[{at,text:msg},...(payload.audit||[])].slice(0,80);
-  await setDoc(REF,{stateJson:JSON.stringify(payload)});
-  state=normalizeState(payload)
-}
-
-async function commitLogos(){
-  const items=names.map(name=>({name:String(name),data:typeof logoMap[name]==="string"?logoMap[name]:""}));
-  await setDoc(LOGOS_REF,{version:2,items,updatedAt:new Date().toISOString()})
-}
-
-async function saveTeamOnly(name,players,draftLogo){
-  if(!admin){toast("Solo administrador");return false}
-  try{
-    const cleanPlayers=players.slice(0,12).map((p,i)=>String(p||"").trim()||"Jugador "+(i+1));
-    await setDoc(ROSTERS_REF,{[encodeURIComponent(name)]:cleanPlayers},{merge:true});
-    rosterMap[name]=cleanPlayers;
-    const t=teamByName(name);
-    if(t)t.players=[...cleanPlayers];
-    logoMap[name]=typeof draftLogo==="string"?draftLogo:"";
-    await commitLogos();
-    toast("✅ Plantilla guardada sin tocar las demás");
-    render();
-    return true
-  }catch(e){
-    console.error("TEAM SAVE ERROR",e);
-    toast(errText(e));
-    return false
-  }
-}
-
-async function saveTransferOnly(name,joined,left){
-  if(!admin){toast("Solo administrador");return false}
-  try{
-    const cleanJoined=joined.map(x=>String(x||"").trim()).filter(Boolean);
-    const cleanLeft=left.map(x=>String(x||"").trim()).filter(Boolean);
-    await setDoc(
-      TRANSFERS_REF,
-      {[encodeURIComponent(name)]:{joined:cleanJoined,left:cleanLeft,updatedAt:new Date().toISOString()}},
-      {merge:true}
-    );
-    transferMap[name]={joined:cleanJoined,left:cleanLeft};
-    renderMarket();
-    toast("✅ Mercado actualizado");
-    return true
-  }catch(e){
-    console.error("TRANSFER SAVE ERROR",e);
-    toast(errText(e));
-    return false
-  }
-}
-
-async function save(msg,{logos=false}={}){
-  if(!admin){toast("Solo administrador");return false}
-  try{
-    if(logos){await commitLogos();await commitMain(msg)}
-    else await commitMain(msg);
-    toast("✅ Guardado y publicado para todos");
-    render();
-    return true
-  }catch(e){
-    console.error("FIREBASE SAVE ERROR",e);
-    toast(errText(e));
-    return false
-  }
-}
-
-function teamOpts(s=""){return`<option value="">Seleccionar…</option>`+names.map(n=>`<option value="${esc(n)}" ${n===s?"selected":""}>${esc(n)}</option>`).join("")}
-function playerOpts(t,s=""){let x=teamByName(t);return`<option value="">Jugador…</option>`+(x?x.players.map(p=>`<option value="${esc(p)}" ${p===s?"selected":""}>${esc(p)}</option>`).join(""):"")}
-function find(id){
-  for(const r of state.rounds){const m=r.find(x=>x.id===id);if(m)return m}
-  for(const g of Object.values(state.finals)){const m=g.find(x=>x.id===id);if(m)return m}
-}
-
-window.openMatch=id=>{
-  let m=find(id);if(!m)return;
-  $("#matchTitle").textContent="Enfrentamiento";
-  $("#matchEdit").innerHTML=`
-    <label>Local</label><select id="mh" class="field">${teamOpts(m.home)}</select>
-    <label>Visitante</label><select id="ma" class="field">${teamOpts(m.away)}</select>
-    <label>Estado</label><select id="ms" class="field">
-      <option value="pending" ${m.status==="pending"?"selected":""}>Pendiente</option>
-      <option value="final" ${m.status==="final"?"selected":""}>Finalizado</option>
-      <option value="ff" ${m.status==="ff"?"selected":""}>FF</option>
-    </select>
-    <label>Ganador FF</label><select id="ff" class="field">
-      <option value="">—</option>
-      <option value="${esc(m.home)}" ${m.ffWinner===m.home?"selected":""}>${esc(m.home)}</option>
-      <option value="${esc(m.away)}" ${m.ffWinner===m.away?"selected":""}>${esc(m.away)}</option>
-    </select>
-    <div style="margin-top:8px">
-      ${m.duels.map((d,i)=>`<div class="duel"><b>${i+1}</b><select class="field hp">${playerOpts(m.home,d.hp)}</select><input class="field hg" type="number" min="0" value="${d.hg}"><b>–</b><input class="field ag" type="number" min="0" value="${d.ag}"><select class="field ap">${playerOpts(m.away,d.ap)}</select></div>`).join("")}
-    </div>    <button id="sm" class="btn jade" style="margin-top:8px">Guardar</button>`;
-
-  $("#sm").onclick=async()=>{
-    const h=$("#mh").value,a=$("#ma").value,s=$("#ms").value,w=$("#ff").value;
-    if(!h||!a)return toast("Selecciona equipos");
-    if(h===a)return toast("No puede jugar un equipo contra sí mismo");
-    if(s==="ff"&&!w)return toast("Selecciona ganador FF");
-    m.home=h;m.away=a;m.status=s;m.ffWinner=w;
-    $$('.duel').forEach((r,i)=>m.duels[i]={
-      hp:r.querySelector('.hp').value,
-      ap:r.querySelector('.ap').value,
-      hg:Math.max(0,+r.querySelector('.hg').value||0),
-      ag:Math.max(0,+r.querySelector('.ag').value||0)
-    });
-    m.updatedAt=new Date().toISOString();
-    if(await save(`Resultado: ${h} vs ${a}`)){
-      $("#matchModal").classList.remove("show");
-      navigate("rounds")
-    }
-  };
-  $("#matchModal").classList.add("show")
-};
-
-function compressImage(file){
-  return new Promise((resolve,reject)=>{
-    const fr=new FileReader();fr.onerror=reject;
-    fr.onload=()=>{
-      const img=new Image();img.onerror=reject;
-      img.onload=()=>{
-        const size=112,c=document.createElement("canvas");c.width=size;c.height=size;
-        const ctx=c.getContext("2d"),ratio=Math.max(size/img.width,size/img.height),w=img.width*ratio,h=img.height*ratio;
-        ctx.fillStyle="#10241a";ctx.fillRect(0,0,size,size);ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
-        resolve(c.toDataURL("image/jpeg",0.55))
-      };
-      img.src=fr.result
-    };
-    fr.readAsDataURL(file)
-  })
-}
-
-window.openTeam=enc=>{
-  const n=decodeURIComponent(enc),t=teamByName(n);
-  if(!t)return;
-  let draftLogo=logoMap[n]||"";
-  $("#teamTitle").textContent=n;
-  $("#teamEdit").innerHTML=`
-    <div style="display:flex;gap:12px;align-items:center">
-      <div id="logoPreview">${logoHTML(n,"biglogo")}</div>
-      <div style="flex:1">
-        <label>Subir logo</label><input id="logoFile" class="field" type="file" accept="image/*">
-        <button id="delLogo" class="btn sm red" style="margin-top:6px">Quitar logo</button>
-      </div>
-    </div>
-    <div class="notice" style="margin-top:8px">El logo se guarda separado de los resultados para evitar errores de Firebase.</div>
-    <div class="roster" style="margin-top:10px">
-      ${t.players.map((p,i)=>`<div><label>Jugador ${i+1}</label><input class="field pi" data-i="${i}" value="${esc(p)}"></div>`).join("")}
-    </div>
-    <button id="st" class="btn jade" style="margin-top:8px">Guardar equipo</button>`;
-
-  $("#logoFile").onchange=async e=>{
-    const f=e.target.files?.[0];if(!f)return;
-    try{
-      draftLogo=await compressImage(f);
-      $("#logoPreview").innerHTML=draftLogo?`<img class="biglogo" src="${draftLogo}" alt="">`:logoHTML(n,"biglogo");
-      toast("Logo listo. Pulsa Guardar equipo.")
-    }catch(err){console.error(err);toast("No se pudo procesar el logo")}
-  };
-  $("#delLogo").onclick=()=>{draftLogo="";$("#logoPreview").innerHTML=`<span class="biglogo">${esc(initials(n))}</span>`};
-  $("#st").onclick=async()=>{
-    const players=$$(".pi").map((i,idx)=>i.value.trim()||"Jugador "+(idx+1));
-    if(await saveTeamOnly(n,players,draftLogo)){
-      $("#teamModal").classList.remove("show");
-      navigate("teams")
-    }
-  };
-  $("#teamModal").classList.add("show")
-};
-
-$$('[data-close]').forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove('show'));
-$$('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.s));
-
-$("#loginBtn").onclick=async()=>{
-  try{
-    await signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#pass").value);
-    $("#pass").value="";
-    toast("Administrador conectado")
-  }catch(e){console.error(e);toast("No se pudo iniciar sesión: "+String(e.code||""))}
-};
-
-$("#logoutBtn").onclick=()=>signOut(auth);
-$("#publishBtn").onclick=()=>save("Publicación manual",{logos:true});
-
-onAuthStateChanged(auth,u=>{
-  admin=!!u;
-  $("#loginBox").style.display=admin?"none":"block";
-  $("#adminBox").style.display=admin?"block":"none";
-  $("#modeBadge").textContent=admin?"🔓 ADMIN":"🌐 EN VIVO";
-  render()
-});
-
-onSnapshot(REF,s=>{
-  if(s.exists()){
-    const d=s.data()||{};
-    try{state=normalizeState(d.stateJson?JSON.parse(d.stateJson):d.state)}
-    catch(err){console.error(err);state=normalizeState(def())}
-  }else state=normalizeState(def());
-  render()
-},e=>{
-  console.error(e);
-  state=normalizeState(def());
-  render();
-  toast("No se pudo leer el torneo: "+String(e.code||""))
-});
-
-onSnapshot(ROSTERS_REF,s=>{
-  if(s.exists()){
-    const d=s.data()||{},next={};
-    for(const name of names){
-      const v=d[encodeURIComponent(name)];
-      if(Array.isArray(v)){
-        let players=v.slice(0,12).map((p,i)=>String(p||"").trim()||"Jugador "+(i+1));
-        while(players.length<12)players.push("Jugador "+(players.length+1));
-        next[name]=players
-      }
-    }
-    rosterMap=next;
-    if(state){
-      for(const name of names){
-        if(!rosterMap[name])continue;
-        const t=teamByName(name);
-        if(t)t.players=[...rosterMap[name]]
-      }
-      render()
-    }
-  }
-},e=>{
-  console.error("ROSTERS READ ERROR",e);
-  toast("No se pudieron leer las plantillas: "+String(e.code||""))
-});
-
-onSnapshot(TRANSFERS_REF,s=>{
-  const d=s.exists()?(s.data()||{}):{},next={};
-  for(const name of names){
-    const v=d[encodeURIComponent(name)]||{};
-    next[name]={
-      joined:Array.isArray(v.joined)?v.joined.map(x=>String(x||"").trim()).filter(Boolean):[],
-      left:Array.isArray(v.left)?v.left.map(x=>String(x||"").trim()).filter(Boolean):[]
-    }
-  }
-  transferMap=next;
-  if(state)renderMarket()
-},e=>{
-  console.error("TRANSFERS READ ERROR",e);
-  toast("No se pudo leer el mercado: "+String(e.code||""))
-});
-
-onSnapshot(LOGOS_REF,s=>{
-  if(s.exists()){
-    const d=s.data()||{};
-    if(Array.isArray(d.items)){
-      const next={};
-      for(const item of d.items){
-        if(item&&typeof item.name==="string"&&typeof item.data==="string")next[item.name]=item.data
-      }
-      logoMap=next
-    }else if(d.logos&&typeof d.logos==="object"){
-      const next={};
-      for(const name of names){
-        const v=d.logos[name];
-        if(typeof v==="string")next[name]=v
-      }
-      logoMap=next
-    }
-  }
-  render()
-},e=>{console.error(e);toast("No se pudieron leer los logos: "+String(e.code||""))});
-
-function png(title,rows){
-  let c=document.createElement("canvas");c.width=1080;c.height=1920;
-  let x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,1920);
-  g.addColorStop(0,"#0a3927");g.addColorStop(1,"#010403");
-  x.fillStyle=g;x.fillRect(0,0,1080,1920);
-  x.strokeStyle="#e4bd60";x.lineWidth=5;x.strokeRect(28,28,1024,1864);
-  x.textAlign="center";x.fillStyle="#e4bd60";x.font="bold 62px Georgia";
-  x.fillText("DRAKARION POKAL 3",540,115);
-  x.fillStyle="#22ef9e";x.font="bold 28px Georgia";
-  x.fillText(title,540,165);
-  rows(x);
-  let a=document.createElement("a");
-  a.href=c.toDataURL("image/png");
-  a.download="drakarion.png";
-  a.click()
-}
-
-$("#pngTable").onclick=()=>png("CLASIFICACIÓN GENERAL",x=>{
-  let y=240;
-  stand().forEach((t,i)=>{
-    x.fillStyle=i<4?"#17783f":i<8?"#9b7b14":i<16?"#8b5220":"#712929";
-    x.fillRect(55,y,970,70);
-    x.fillStyle="#fff";
-    x.textAlign="left";
-    x.font="bold 24px Arial";
-    x.fillText(`${i+1}. ${t.name}`,80,y+43);
-    x.textAlign="right";
-    x.fillText(`PJ ${t.pj}   DIF ${t.dif}   PTS ${t.pts}`,995,y+43);
-    y+=76
-  })
-});
-
-$("#pngRound").onclick=()=>png("RESULTADOS FECHA "+currentRound,x=>{
-  let y=250;
-  state.rounds[currentRound-1].forEach(m=>{
-    let[a,b]=score(m);
-    x.strokeStyle="#8d6527";
-    x.strokeRect(60,y,960,120);
-    x.fillStyle="#fff";
-    x.textAlign="center";
-    x.font="bold 24px Arial";
-    x.fillText(`${m.home||"Por definir"}   ${finished(m)?a+" - "+b:"—"}   ${m.away||"Por definir"}`,540,y+68);
-    y+=135
-  })
-});
-
-navigate(activeScreen,false);
+function newMatch(stage="league",round=1){return{id:uid(),stage,round,home:"",away:"",homeLabel:"",awayLabel:"",hg:0,ag:0,status:"pending",updatedAt:null}}
+function defaultState(){return{version:4,rounds:Array.from({length:5},(_,r)=>Array.from({length:10},()=>newMatch("league",r+1))),finals:{playoffs:Array.from({length:4},()=>newMatch("playoffs",1)),round16:Array.from({length:4},()=>newMatch("round16",1)),quarters:Array.from({length:4},()=>newMatch("quarters",1)),semis:Array.from({length:2},()=>newMatch("semis",1)),final:[newMatch("final",1)]},audit:[{at:new Date().toISOString(),text:"Base local de Pokal 4 cargada"}],createdAt:new Date().toISOString()}}
+function rosterFor(name){let a=Array.isArray(rosters[name])?rosters[name].slice(0,18):[];while(a.length<18)a.push("Jugador "+(a.length+1));return a}
+function logoHTML(name,cls="logo"){return logos[name]?`<img class="${cls}" src="${logos[name]}" alt="${esc(name)}">`:`<span class="${cls}">${esc(initials(name))}</span>`}
+function score(m){return[+m.hg||0,+m.ag||0]}function finished(m){return m.status==="final"}
+function h2h(a,b){for(const r of state.rounds){for(const m of r){if(!finished(m))continue;if((m.home===a&&m.away===b)||(m.home===b&&m.away===a)){let[x,y]=score(m);if(m.home!==a)[x,y]=[y,x];return x>y?1:x<y?-1:0}}}return 0}
+function stand(){const o=Object.fromEntries(TEAMS.map(n=>[n,{name:n,pj:0,pg:0,pe:0,pp:0,gf:0,gc:0,dif:0,pts:0}]));for(const r of state.rounds)for(const m of r){if(!finished(m)||!o[m.home]||!o[m.away])continue;let[a,b]=score(m),h=o[m.home],v=o[m.away];h.pj++;v.pj++;h.gf+=a;h.gc+=b;v.gf+=b;v.gc+=a;if(a>b){h.pg++;v.pp++;h.pts+=3}else if(a<b){v.pg++;h.pp++;v.pts+=3}else{h.pe++;v.pe++;h.pts++;v.pts++}}Object.values(o).forEach(x=>x.dif=x.gf-x.gc);return Object.values(o).sort((a,b)=>b.pts-a.pts||b.dif-a.dif||b.gf-a.gf||h2h(b.name,a.name)||a.name.localeCompare(b.name))}
+function zone(i){return i<4?"z1":i<8?"z2":i<16?"z3":"z4"}
+function navigate(id){activeScreen=id;$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===id));scrollTo({top:0,behavior:'smooth'})}
+function openMore(id){activeMore=id;$$('[data-more]').forEach(b=>b.classList.toggle('active',b.dataset.more===id));$$('.more-panel').forEach(p=>p.classList.toggle('active',p.id===`more-${id}`))}
+$$('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.s));$$('[data-more]').forEach(b=>b.onclick=()=>openMore(b.dataset.more));
+function renderSponsors(){const pills=SPONSORS.map(s=>`<div class="sponsor-pill"><img src="${s.img}" alt="${esc(s.name)}"><div><b>${esc(s.name)}</b><small>SPONSOR OFICIAL</small></div></div>`).join("");$("#sponsorMarquee").innerHTML=pills+pills;const cards=SPONSORS.map(s=>`<div class="sponsor-card"><img src="${s.img}" alt="${esc(s.name)}"><h3>${esc(s.name)}</h3><small>SPONSOR OFICIAL · DRAKARION IV</small></div>`).join("");$("#homeSponsors").innerHTML=cards;$("#sponsorGrid").innerHTML=cards}
+function matchCard(m){const[a,b]=score(m),home=m.home||m.homeLabel||"Por definir",away=m.away||m.awayLabel||"Por definir";return`<div class="match"><div class="match-top"><span class="state ${m.status}">${finished(m)?"Finalizado":"Pendiente"}</span><span class="score">${finished(m)?a+" – "+b:"—"}</span></div><div class="teamsline"><div class="home">${esc(home)}</div><b>VS</b><div class="away">${esc(away)}</div></div>${admin?`<button class="btn sm ice" onclick="editMatch('${m.id}')">✏️ Editar</button>`:""}</div>`}
+function render(){if(!state)return;const st=stand(),done=state.rounds.flat().filter(finished);$("#stats").innerHTML=[["Líder",st[0]?.name||"—"],["Partidos",done.length+"/50"],["Fecha activa","Fecha "+currentRound],["Comunidades","20"]].map(x=>`<div class="card stat shine"><small>${x[0]}</small><strong style="font-size:${String(x[1]).length>15?"15px":"24px"}">${esc(x[1])}</strong></div>`).join("");$("#latest").innerHTML=done.length?[...done].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).slice(0,6).map(matchCard).join(""):`<div class="empty">Todavía no hay resultados oficiales.</div>`;$("#tbody").innerHTML=st.map((x,i)=>`<tr class="${zone(i)}"><td>${i+1}</td><td class="name"><div class="teamcell">${logoHTML(x.name)}<span>${esc(x.name)}</span></div></td><td>${x.pj}</td><td>${x.pg}</td><td>${x.pe}</td><td>${x.pp}</td><td>${x.gf}</td><td>${x.gc}</td><td>${x.dif>0?"+":""}${x.dif}</td><td><b>${x.pts}</b></td></tr>`).join("");renderRounds();renderFinals();renderTeams($("#teamSearch").value||"");renderTransfers();renderForeigners();renderNicks();renderAccounts();$("#seedBtn").style.display=admin?"inline-block":"none";$("#addTransferBtn").style.display=admin?"inline-block":"none";$("#addNickBtn").style.display=admin?"inline-block":"none";$("#addAccountBtn").style.display=admin?"inline-block":"none";$("#audit").innerHTML=(state.audit||[]).slice(0,30).map(a=>`<div>${new Date(a.at).toLocaleString()} · ${esc(a.text)}</div>`).join("")}
+function renderRounds(){$("#roundTabs").innerHTML=Array.from({length:5},(_,i)=>`<button class="tab ${currentRound===i+1?"active":""}" onclick="selectRound(${i+1})">Fecha ${i+1}</button>`).join("");$("#roundMatches").innerHTML=state.rounds[currentRound-1].map(matchCard).join("")}
+window.selectRound=n=>{currentRound=n;renderRounds()}
+function renderFinals(){const stages=[["playoffs","PLAYOFFS · 9.º–16.º"],["round16","OCTAVOS · 5.º–8.º + 4 ganadores"],["quarters","CUARTOS · 1.º–4.º + 4 ganadores"],["semis","SEMIFINALES"],["final","GRAN FINAL"]];$("#finalWrap").innerHTML=stages.map(([k,t])=>`<div class="final-stage"><h3>${t}</h3><div class="matches">${state.finals[k].map(matchCard).join("")}</div></div>`).join("")}
+function renderTeams(q=""){q=q.toLowerCase();$("#teamGrid").innerHTML=TEAMS.filter(n=>!q||n.toLowerCase().includes(q)||rosterFor(n).some(p=>p.toLowerCase().includes(q))).map(n=>`<div class="teamcard">${logoHTML(n,"biglogo")}<h3>${esc(n)}</h3><div class="history">18 jugadores · 15 titulares + 3 reservas</div><div class="actions"><button class="btn sm gold" onclick="viewTeam('${encodeURIComponent(n)}')">👥 Plantilla</button>${admin?`<button class="btn sm ice" onclick="editTeam('${encodeURIComponent(n)}')">✏️ Editar</button>`:""}</div></div>`).join("")}
+$("#teamSearch").oninput=e=>renderTeams(e.target.value);
+function renderTransfers(){$("#transferList").innerHTML=transfers.length?transfers.slice().reverse().map(t=>`<div class="card"><div class="market-row"><div><b>${esc(t.player)}</b><div class="muted">${esc(t.team)}</div></div><div>${esc(t.type)}</div><div><span class="price">US$ ${t.cost}</span><div class="muted">${esc(t.window||"")}</div></div><div class="${t.status==="Aprobado"?"status-ok":"status-pending"}">${esc(t.status)}</div></div></div>`).join(""):`<div class="empty">Sin fichajes registrados.</div>`}
+function renderForeigners(){$("#foreignGrid").innerHTML=TEAMS.map(n=>{const total=+(foreigners[n]||0),extra=Math.max(0,total-4),cost=extra*15;return`<div class="card foreign-card"><b>${esc(n)}</b><div style="margin-top:6px"><strong>${total}</strong> fuera de América</div><div class="muted">Gratis: ${Math.min(total,4)} · Extras: ${extra} · Costo: US$ ${cost}</div>${admin?`<button class="btn sm ice" style="margin-top:8px" onclick="editForeign('${encodeURIComponent(n)}')">Editar</button>`:""}</div>`}).join("")}
+function renderNicks(){$("#nickList").innerHTML=nickChanges.length?nickChanges.slice().reverse().map(x=>`<div class="card"><b>${esc(x.team)} · ${esc(x.player)}</b><div>${esc(x.oldNick)} → <b>${esc(x.newNick)}</b></div><div class="muted">US$ 15 · ${esc(x.date)} · ${esc(x.status)}</div></div>`).join(""):`<div class="empty">Sin cambios de nick registrados.</div>`}
+function renderAccounts(){$("#accountList").innerHTML=accountChanges.length?accountChanges.slice().reverse().map(x=>`<div class="card"><b>${esc(x.team)} · ${esc(x.player)}</b><div>${esc(x.oldId)} → <b>${esc(x.newId)}</b></div><div class="muted">${esc(x.type)} · US$ ${x.cost} · ${esc(x.date)} · ${esc(x.status)}</div></div>`).join(""):`<div class="empty">Sin cambios de cuenta registrados.</div>`}
+function renderRules(){const rules=[
+["🏟️ Formato","20 comunidades, 5 fechas. 1.º–4.º directos a cuartos; 5.º–8.º a octavos; 9.º–16.º a Playoffs; 17.º–20.º eliminados."],
+["👥 Plantillas","18 jugadores por comunidad: 15 titulares y 3 reservas. Capitán y administrador deben ser personas distintas."],
+["🎮 FC Mobile","GRL mínimo 125, entrenamiento +30, rango naranja y escudo oficial. Pases elevados, KSI, centros, córners y ultradefensiva permitidos. Juego pasivo/jaula deliberada prohibido."],
+["🎥 Videos","Video original y continuo obligatorio. Entrega ordinaria dentro de 2 horas; reclamaciones dentro de 1 hora con video probatorio."],
+["💰 Fichajes","Máximo 5 por ventana. Libre US$10; descartado/activo/eliminado US$25; cláusula US$75; salida protegida US$25."],
+["🌍 Extranjeros","Hasta 4 jugadores fuera de América sin costo. Desde el 5.º: US$15 por jugador adicional."],
+["✏️ Cambios","Cambio de nick US$15. Cambio normal de cuenta US$15. Cuenta previamente usada por eliminado US$25."],
+["🎄 Comodín","Un Comodín Navideño por comunidad durante la fase de 5 fechas. Protege una serie completa en los supuestos permitidos."],
+["🟨 Disciplina","Amarilla US$10 (12 h). Roja US$30 (3 h). Hacks, scripts y mecanismos de trampa comprobados implican expulsión definitiva."],
+["📺 Medios y sponsors","Transmisiones oficiales en plataformas autorizadas. Desde cuartos hasta la final cada enfrentamiento requiere directo. Sponsors oficiales reciben visibilidad en carteles, directos, redes y web."]
+];$("#rulesGrid").innerHTML=rules.map(([h,p])=>`<div class="card rule"><h3>${h}</h3><p>${p}</p></div>`).join("")}
+function modal(title,html){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#modal").classList.add("show")}$("#closeModal").onclick=()=>$("#modal").classList.remove("show");
+function findMatch(id){for(const r of state.rounds){const m=r.find(x=>x.id===id);if(m)return m}for(const g of Object.values(state.finals)){const m=g.find(x=>x.id===id);if(m)return m}}
+function teamOptions(sel=""){return`<option value="">— Por definir —</option>`+TEAMS.map(n=>`<option ${n===sel?"selected":""}>${esc(n)}</option>`).join("")}
+window.editMatch=id=>{if(!admin)return;const m=findMatch(id);modal("Editar enfrentamiento",`<label>Local</label><select id="mh" class="field">${teamOptions(m.home)}</select><label>Visitante</label><select id="ma" class="field">${teamOptions(m.away)}</select><div class="grid" style="grid-template-columns:1fr 1fr"><div><label>Goles local</label><input id="hg" class="field" type="number" min="0" value="${m.hg}"></div><div><label>Goles visitante</label><input id="ag" class="field" type="number" min="0" value="${m.ag}"></div></div><label>Estado</label><select id="ms" class="field"><option value="pending" ${m.status==="pending"?"selected":""}>Pendiente</option><option value="final" ${m.status==="final"?"selected":""}>Finalizado</option></select><button id="saveMatch" class="btn ice" style="margin-top:10px">💾 Guardar</button>`);$("#saveMatch").onclick=async()=>{const h=$("#mh").value,a=$("#ma").value;if(h&&a&&h===a)return toast("Un equipo no puede enfrentarse a sí mismo");m.home=h;m.away=a;m.hg=Math.max(0,+$("#hg").value||0);m.ag=Math.max(0,+$("#ag").value||0);m.status=$("#ms").value;m.updatedAt=new Date().toISOString();await saveMain("Resultado/editado: "+(h||"Por definir")+" vs "+(a||"Por definir"));$("#modal").classList.remove("show")}}
+window.viewTeam=enc=>{const n=decodeURIComponent(enc),r=rosterFor(n);modal(n+" · Plantilla",`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${logoHTML(n,"biglogo")}<div><b>${esc(n)}</b><div class="muted">15 titulares + 3 reservas</div></div></div><div class="roster">${r.map((p,i)=>`<div class="card"><small class="muted">${i<15?"Titular "+(i+1):"Reserva "+(i-14)}</small><div><b>${esc(p)}</b></div></div>`).join("")}</div>`)}
+function compressImage(file){return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onerror=reject;fr.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const s=140,c=document.createElement("canvas");c.width=s;c.height=s;const x=c.getContext("2d"),r=Math.max(s/im.width,s/im.height),w=im.width*r,h=im.height*r;x.fillStyle="#071522";x.fillRect(0,0,s,s);x.drawImage(im,(s-w)/2,(s-h)/2,w,h);resolve(c.toDataURL("image/jpeg",.65))};im.src=fr.result};fr.readAsDataURL(file)})}
+window.editTeam=enc=>{if(!admin)return;const n=decodeURIComponent(enc),r=rosterFor(n);let draft=logos[n]||"";modal(n+" · Editar",`<label>Logo del equipo</label><input id="teamLogo" class="field" type="file" accept="image/*"><div class="roster" style="margin-top:9px">${r.map((p,i)=>`<div><label>${i<15?"Titular "+(i+1):"Reserva "+(i-14)}</label><input class="field rp" value="${esc(p)}"></div>`).join("")}</div><button id="saveTeam" class="btn ice" style="margin-top:10px">💾 Guardar equipo</button>`);$("#teamLogo").onchange=async e=>{const f=e.target.files?.[0];if(f)draft=await compressImage(f)};$("#saveTeam").onclick=async()=>{const arr=$$('.rp').map((x,i)=>x.value.trim()||"Jugador "+(i+1));await setDoc(ROSTERS_REF,{[encodeURIComponent(n)]:arr},{merge:true});rosters[n]=arr;if(draft!==logos[n]){logos[n]=draft;await setDoc(LOGOS_REF,{[encodeURIComponent(n)]:draft},{merge:true})}toast("✅ Equipo guardado");$("#modal").classList.remove("show");render()}}
+$("#addTransferBtn").onclick=()=>{modal("Registrar fichaje",`<label>Equipo</label><select id="trTeam" class="field">${teamOptions()}</select><label>Jugador</label><input id="trPlayer" class="field"><label>Modalidad</label><select id="trType" class="field"><option data-cost="10">Jugador libre</option><option data-cost="25">Jugador descartado</option><option data-cost="25">Comunidad eliminada</option><option data-cost="25">Comunidad activa</option><option data-cost="75">Cláusula de salida</option><option data-cost="25">Escudo de Protección</option></select><label>Ventana</label><input id="trWindow" class="field" placeholder="Ej. Fecha 2 → Fecha 3"><label>Estado</label><select id="trStatus" class="field"><option>Aprobado</option><option>Pendiente</option></select><button id="saveTransfer" class="btn ice" style="margin-top:10px">Guardar fichaje</button>`);$("#saveTransfer").onclick=async()=>{const team=$("#trTeam").value,player=$("#trPlayer").value.trim(),type=$("#trType").value,cost=+$("#trType").selectedOptions[0].dataset.cost,window=$("#trWindow").value.trim(),status=$("#trStatus").value;if(!team||!player)return toast("Completa equipo y jugador");const count=transfers.filter(x=>x.team===team&&x.window===window).length;if(window&&count>=5)return toast("Ese equipo ya tiene 5 fichajes en esa ventana");transfers.push({id:uid(),team,player,type,cost,window,status,date:new Date().toISOString().slice(0,10)});await saveList(TRANSFERS_REF,transfers,"Fichaje registrado");$("#modal").classList.remove("show");render()}}
+window.editForeign=enc=>{if(!admin)return;const n=decodeURIComponent(enc);modal(n+" · Extranjeros",`<label>Total de jugadores fuera de América</label><input id="foreignCount" class="field" type="number" min="0" max="18" value="${+(foreigners[n]||0)}"><div class="notice" style="margin-top:9px">0–4 gratis. Desde el 5.º, US$15 por jugador adicional.</div><button id="saveForeign" class="btn ice" style="margin-top:10px">Guardar</button>`);$("#saveForeign").onclick=async()=>{foreigners[n]=Math.max(0,Math.min(18,+$("#foreignCount").value||0));await setDoc(FOREIGN_REF,{dataJson:JSON.stringify(foreigners)});toast("✅ Cupos actualizados");$("#modal").classList.remove("show");render()}}
+$("#addNickBtn").onclick=()=>{modal("Cambio de nick",`<label>Equipo</label><select id="nkTeam" class="field">${teamOptions()}</select><label>Jugador</label><input id="nkPlayer" class="field"><label>Nick anterior</label><input id="nkOld" class="field"><label>Nick nuevo</label><input id="nkNew" class="field"><label>Estado</label><select id="nkStatus" class="field"><option>Aprobado</option><option>Pendiente</option></select><button id="saveNick" class="btn ice" style="margin-top:10px">Guardar · US$15</button>`);$("#saveNick").onclick=async()=>{const x={id:uid(),team:$("#nkTeam").value,player:$("#nkPlayer").value.trim(),oldNick:$("#nkOld").value.trim(),newNick:$("#nkNew").value.trim(),date:new Date().toISOString().slice(0,10),status:$("#nkStatus").value};if(!x.team||!x.player||!x.newNick)return toast("Completa los datos");nickChanges.push(x);await saveList(NICKS_REF,nickChanges,"Cambio de nick registrado");$("#modal").classList.remove("show");render()}}
+$("#addAccountBtn").onclick=()=>{modal("Cambio de cuenta",`<label>Equipo</label><select id="acTeam" class="field">${teamOptions()}</select><label>Jugador</label><input id="acPlayer" class="field"><label>ID anterior</label><input id="acOld" class="field"><label>ID nuevo</label><input id="acNew" class="field"><label>Tipo</label><select id="acType" class="field"><option data-cost="15">Cambio normal</option><option data-cost="25">Cuenta usada por eliminado</option></select><label>Estado</label><select id="acStatus" class="field"><option>Aprobado</option><option>Pendiente</option></select><button id="saveAccount" class="btn ice" style="margin-top:10px">Guardar</button>`);$("#saveAccount").onclick=async()=>{const type=$("#acType").value,cost=+$("#acType").selectedOptions[0].dataset.cost,x={id:uid(),team:$("#acTeam").value,player:$("#acPlayer").value.trim(),oldId:$("#acOld").value.trim(),newId:$("#acNew").value.trim(),type,cost,date:new Date().toISOString().slice(0,10),status:$("#acStatus").value};if(!x.team||!x.player||!x.newId)return toast("Completa los datos");accountChanges.push(x);await saveList(ACCOUNTS_REF,accountChanges,"Cambio de cuenta registrado");$("#modal").classList.remove("show");render()}}
+async function saveMain(msg){if(!admin)return toast("Solo administrador");const s=clone(state),at=new Date().toISOString();s.audit=[{at,text:msg},...(s.audit||[])].slice(0,80);await setDoc(MAIN_REF,{stateJson:JSON.stringify(s)});state=s;toast("✅ Publicado");render()}
+async function saveList(ref,list,msg){if(!admin)return;await setDoc(ref,{dataJson:JSON.stringify(list)});toast("✅ "+msg)}
+$("#seedBtn").onclick=async()=>{if(!admin)return;const s=stand();if(!confirm("¿Generar las llaves base usando la tabla actual?"))return;const po=[[8,15],[9,14],[10,13],[11,12]];po.forEach((p,i)=>{state.finals.playoffs[i].home=s[p[0]]?.name||"";state.finals.playoffs[i].away=s[p[1]]?.name||""});[4,5,6,7].forEach((seed,i)=>{state.finals.round16[i].home=s[seed]?.name||"";state.finals.round16[i].away="";state.finals.round16[i].awayLabel="Ganador Playoff"});[0,1,2,3].forEach((seed,i)=>{state.finals.quarters[i].home=s[seed]?.name||"";state.finals.quarters[i].away="";state.finals.quarters[i].awayLabel="Ganador Octavos"});state.finals.semis.forEach(m=>{m.home="";m.away="";m.homeLabel="Ganador Cuartos";m.awayLabel="Ganador Cuartos"});state.finals.final[0].home="";state.finals.final[0].away="";state.finals.final[0].homeLabel="Ganador Semifinal";state.finals.final[0].awayLabel="Ganador Semifinal";await saveMain("Llaves base generadas desde la tabla")}
+$("#loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#pass").value);$("#pass").value="";toast("Administrador conectado")}catch(e){toast("No se pudo iniciar sesión: "+String(e.code||""))}};$("#logoutBtn").onclick=()=>signOut(auth);
+$("#initBtn").onclick=async()=>{if(!admin)return;if(!confirm("Esto creará Pokal 4 si aún no existe. No toca Pokal 3. ¿Continuar?"))return;await setDoc(MAIN_REF,{stateJson:JSON.stringify(state||defaultState())},{merge:true});toast("❄️ Pokal 4 inicializado")};
+$("#resetBtn").onclick=async()=>{if(!admin)return;const x=prompt('Escribe REINICIAR para borrar SOLO los datos de Pokal 4');if(x!=="REINICIAR")return toast("Cancelado");state=defaultState();rosters={};logos={};transfers=[];foreigners={};nickChanges=[];accountChanges=[];await Promise.all([setDoc(MAIN_REF,{stateJson:JSON.stringify(state)}),setDoc(ROSTERS_REF,{}),setDoc(LOGOS_REF,{}),setDoc(TRANSFERS_REF,{dataJson:"[]"}),setDoc(FOREIGN_REF,{dataJson:"{}"}),setDoc(NICKS_REF,{dataJson:"[]"}),setDoc(ACCOUNTS_REF,{dataJson:"[]"})]);toast("♻️ Pokal 4 reiniciado");render()};
+onAuthStateChanged(auth,u=>{admin=!!u;$("#loginBox").style.display=admin?"none":"block";$("#adminBox").style.display=admin?"block":"none";$("#modeBadge").textContent=admin?"🔓 ADMIN":"🌐 EN VIVO";render()});
+onSnapshot(MAIN_REF,s=>{if(s.exists()){try{state=JSON.parse(s.data().stateJson||"{}")}catch{state=defaultState()}}else state=defaultState();render()},e=>{console.error(e);state=defaultState();render();toast("No se pudo leer Pokal 4")});
+onSnapshot(ROSTERS_REF,s=>{rosters={};if(s.exists()){const d=s.data()||{};for(const n of TEAMS){const v=d[encodeURIComponent(n)];if(Array.isArray(v))rosters[n]=v}}render()},e=>console.error(e));
+onSnapshot(LOGOS_REF,s=>{logos={};if(s.exists()){const d=s.data()||{};for(const n of TEAMS){if(typeof d[encodeURIComponent(n)]==="string")logos[n]=d[encodeURIComponent(n)]}}render()},e=>console.error(e));
+function listenJson(ref,setter,fallback){onSnapshot(ref,s=>{try{setter(s.exists()?JSON.parse(s.data().dataJson||JSON.stringify(fallback)):fallback)}catch{setter(fallback)}render()},e=>console.error(e))}
+listenJson(TRANSFERS_REF,v=>transfers=v,[]);listenJson(FOREIGN_REF,v=>foreigners=v,{});listenJson(NICKS_REF,v=>nickChanges=v,[]);listenJson(ACCOUNTS_REF,v=>accountChanges=v,[]);
+renderSponsors();renderRules();navigate("home");openMore("market");
 </script>
-</body>
-</html>
+</body></html>
